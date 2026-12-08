@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trilha Apex</title>
+<meta name="claude:search" content="App para aprender a programar na Salesforce, em português, com trilhas de Lógica de programação para iniciantes, Plataforma, Apex, JavaScript, LWC, Integrações, Ferramentas e Agentforce. O aluno faz lições curtas com explicações em palavras simples, código explicado linha por linha que podem ser ouvidas em voz alta, exercícios de múltipla escolha, completar código e ordenar linhas, com sons, XP, sequência de dias, simulados de certificação, glossário e conquistas. Visual de app de celular em azul com detalhes em coral, no estilo de apps como Mimo ou Duolingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tutor de bolso amigável e encorajador
+   IDEA: caderno de exercícios de programação Salesforce em forma de app, com trilhas
+   PICTURE: a trilha em zigue-zague de nós; na lição, o bloco de código
+   COLOUR/TYPE: azul nuvem dominante, tinta azul-escura, coral para sequência; Lexend + JetBrains Mono
+   LAYOUT: coluna de app (máx 560px), abas inferiores, lição em tela cheia */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1322);--sf:light-dark(#eef4ff,#152037);--sf2:light-dark(#dfe9fb,#1d2b47);--ink:light-dark(#0a2540,#e8eefb);--mut:light-dark(#5a6b85,#93a3c0);--pri:light-dark(#0b6bcb,#4c9dff);--pri-d:light-dark(#08529c,#2f7fe0);--on:#fff;--acc:#ff6a3d;--ok:light-dark(#178a5c,#3ccf8e);--ok-bg:light-dark(#e3f7ee,#10301f);--bad:light-dark(#d33a3f,#ff7377);--bad-bg:light-dark(#fde8e8,#3a1517);--code:#0f1b30;--line:light-dark(#d7e1f0,#25344f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.TRACKS={};function addTrack(t){TRACKS[t.id]=t}function addUnits(id,u){TRACKS[id].U.push(...u)}</script>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--pri);color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+.top .row{display:flex;align-items:center;gap:8px}
+.brand{font-weight:700;font-size:20px;flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;min-height:34px}
+.chip svg{width:18px;height:18px}
+.sndb{width:40px;height:40px;justify-content:center;padding:0}
+.sndb svg{width:22px;height:22px}
+.goal{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14px}
+.goal .bar{flex:1;height:10px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.goal .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
+@media(max-width:380px){.brand span{display:none}}
+</style>
+<header class="top">
+  <div class="row">
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 19h12a5 5 0 0 0 .6-9.96A6.5 6.5 0 0 0 7.3 9.6 4.75 4.75 0 0 0 7 19z" fill="#fff"/><path d="M10.5 12.5 8.5 14.5l2 2M15.5 12.5l2 2-2 2" stroke="#0b6bcb" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trilha Apex</span></div>
+    <button class="chip sndb" id="sndBtn" aria-label="Ligar ou desligar sons"></button>
+    <span class="chip" title="Sequência de dias"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#ff6a3d"/></svg><span id="streakN">0</span></span>
+    <span class="chip" title="XP total"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffd54a"/></svg><span id="xpN">0</span></span>
+  </div>
+  <div class="goal"><span id="goalTxt">Meta diária</span><div class="bar"><i id="goalBar" style="width:0"></i></div></div>
+</header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.tracks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 4px;scrollbar-width:none}
+.tracks::-webkit-scrollbar{display:none}
+.tc{flex:none;scroll-snap-align:start;width:148px;text-align:left;background:var(--sf);border:2px solid transparent;border-radius:16px;padding:12px 14px;min-height:92px;display:flex;flex-direction:column;gap:4px}
+.tc.on{border-color:var(--pri);background:var(--bg);box-shadow:0 4px 0 var(--pri)}
+.tc small{color:var(--mut);font-size:12px}
+.tc b{font-size:16px;line-height:1.2}
+.tc .mb{height:6px;background:var(--sf2);border-radius:9px;overflow:hidden;margin-top:auto}
+.tc .mb i{display:block;height:100%;background:var(--ok)}
+.tdesc{padding:8px 18px 0;color:var(--mut);font-size:14px;margin:0}
+.unit{padding:18px 18px 4px}
+.uhead{background:var(--sf);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.uhead .n{flex:none;width:44px;height:44px;border-radius:14px;background:var(--pri);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:18px}
+.uhead h2{margin:0;font-size:18px;line-height:1.2}
+.uhead p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.uhead .pct{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 0 8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(var(--x,0))}
+.dot{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--mut);box-shadow:0 6px 0 var(--line);transition:transform .12s}
+.dot:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.dot svg{width:30px;height:30px}
+.node.done .dot{background:var(--pri);color:var(--on);box-shadow:0 6px 0 var(--pri-d)}
+.node.cur .dot{background:var(--acc);color:#fff;box-shadow:0 6px 0 #c94a22;width:84px;height:84px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{outline:0 solid rgba(255,106,61,.35)}50%{outline:10px solid rgba(255,106,61,0)}}
+.node .lbl{font-size:14px;font-weight:500;text-align:center;max-width:180px;line-height:1.3}
+.node.lock .lbl{color:var(--mut)}
+.start{background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+</style>
+<main id="vTrilha" class="view on" aria-label="Trilhas"></main>
+
+<style>
+.pad{padding:24px 18px}
+.pad h1{font-size:30px;line-height:1.1;margin:0 0 8px}
+.pad>p{color:var(--mut);margin:0 0 20px}
+.big{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:var(--pri);color:var(--on);font-weight:600;font-size:17px;box-shadow:0 5px 0 var(--pri-d)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pri-d)}
+.big[disabled]{background:var(--sf2);color:var(--mut);box-shadow:0 5px 0 var(--line);cursor:default}
+.ghost{background:var(--sf);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.card{background:var(--sf);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card>p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.empty{text-align:center;padding:20px 10px;color:var(--mut)}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;background:var(--sf);color:var(--pri);font-size:14px;font-weight:600}
+.say svg{width:18px;height:18px}
+.say.sm{min-height:32px;padding:0 10px;font-size:13px}
+</style>
+<section id="vPraticar" class="view pad" aria-label="Praticar"></section>
+
+<style>
+.search{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;margin-bottom:14px}
+.term{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:flex-start}
+.term div{flex:1}
+.term b{display:block}
+.term span{color:var(--mut);font-size:15px}
+.ref h3{margin:0 0 4px;font-size:17px}
+.cwrap{position:relative}
+.copy{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.12);color:#cfe0ff;font-size:12px;padding:4px 10px;border-radius:8px;min-height:28px}
+.lim{width:100%;border-collapse:collapse;font-size:14px}
+.lim td{padding:8px 0;border-bottom:1px solid var(--line)}
+.lim td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.road{list-style:none;margin:0;padding:0;counter-reset:r}
+.road li{counter-increment:r;display:grid;grid-template-columns:32px 1fr;gap:10px;padding:8px 0}
+.road li::before{content:counter(r);width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.road b{display:block}.road span{color:var(--mut);font-size:14px}
+</style>
+<section id="vGloss" class="view pad" aria-label="Glossário"></section>
+<section id="vRef" class="view pad ref" aria-label="Referência"></section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--sf);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:24px;line-height:1.15}
+.stat span{color:var(--mut);font-size:13px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border-radius:12px;background:var(--bg);border:2px solid var(--line);font-weight:600}
+.seg button.on{border-color:var(--pri);color:var(--pri)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
+.sw:last-child{border:0}
+.sw small{display:block;color:var(--mut);font-size:13px}
+.tg{flex:none;width:52px;height:30px;border-radius:99px;background:var(--sf2);position:relative;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.tg[aria-checked=true]{background:var(--ok)}.tg[aria-checked=true]::after{left:25px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bd{text-align:center;padding:12px 6px;border-radius:14px;background:var(--bg);font-size:12px;line-height:1.3;color:var(--mut)}
+.bd svg{width:40px;height:40px;display:block;margin:0 auto 6px}
+.bd.got{color:var(--ink);font-weight:600}
+.lvl{height:10px;background:var(--sf2);border-radius:99px;overflow:hidden;margin-top:8px}.lvl i{display:block;height:100%;background:var(--pri)}
+.danger{color:var(--bad);font-weight:600;min-height:44px;padding:0 4px}
+</style>
+<section id="vPerfil" class="view pad" aria-label="Perfil"></section>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--mut);font-weight:500}
+.tabs button svg{width:24px;height:24px}
+.tabs button.on{color:var(--pri)}
+</style>
+<nav class="tabs" aria-label="Navegação"><div class="in">
+  <button data-v="Trilha" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M8.3 6.2 15.7 10.8M15.7 13.2 8.3 17.8"/></svg>Trilhas</button>
+  <button data-v="Praticar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.3-8.2L4 10"/></svg>Praticar</button>
+  <button data-v="Gloss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Glossário</button>
+  <button data-v="Ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Referência</button>
+  <button data-v="Perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+</div></nav>
+</div>
+
+<style>
+.ls{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+.ls.on{display:flex}
+.lsTop{max-width:560px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+.x{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mut)}
+.x svg{width:24px;height:24px}
+.prog{flex:1;height:14px;background:var(--sf2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .35s}
+.clock{font-weight:600;font-size:15px;color:var(--mut);white-space:nowrap}
+.lsBody{flex:1;overflow-y:auto;max-width:560px;width:100%;margin:0 auto;padding:12px 18px 24px}
+.lhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:13px;font-weight:600;color:var(--pri);background:var(--sf);padding:4px 10px;border-radius:99px}
+.hint{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;background:#fff4d6;color:#8a5a00;font-size:14px;font-weight:600}
+.hint[disabled]{opacity:.45}
+.hint svg{width:18px;height:18px}
+.lsBody h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+.lsBody .txt{font-size:17px;margin:0 0 14px}
+code.i,.txt code,.more code,.term code,.fb code{background:var(--sf2);padding:1px 6px;border-radius:6px;font-size:.88em}
+pre.c{background:var(--code);color:#dbe6ff;border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:14px;line-height:1.6;white-space:pre;overflow-x:auto}
+.k{color:#ff8fb1}.t{color:#7cc7ff}.s{color:#a6e3a1}.n{color:#ffcf70}.cm{color:#7d8bad;font-style:italic}.an{color:#d6a5ff}
+details.more{background:var(--sf);border-radius:14px;padding:4px 16px;margin-bottom:14px}
+details.more summary{min-height:46px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--pri);cursor:pointer;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary svg{width:20px;height:20px;transition:transform .2s}
+details.more[open] summary svg{transform:rotate(90deg)}
+details.more div{padding:0 0 14px;font-size:16px}
+details.more p{margin:0 0 10px}
+.simple{display:flex;gap:12px;background:#fff6dc;color:#3d2c00;border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:16px}
+.simple svg{flex:none;width:24px;height:24px;color:#c98a00;margin-top:2px}
+.simple b{display:block;font-size:13px;color:#8a5a00;margin-bottom:2px}
+:root[data-theme=dark] .simple{background:#2e2610;color:#f3e6c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .simple{background:#2e2610;color:#f3e6c4}}
+.llbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:2px solid var(--pri);color:var(--pri);font-weight:600;margin:-4px 0 16px;background:var(--bg)}
+.llbtn svg{width:20px;height:20px}
+.llbox{display:none;margin:-4px 0 16px;border-left:3px solid var(--pri);padding-left:12px}
+.llbox.on{display:block}
+.ln{margin-bottom:12px}
+.ln pre.c{margin:0 0 6px;padding:8px 12px;font-size:13px;border-radius:10px}
+.ln p{margin:0;font-size:15px}
+.onb .box{max-height:92vh;overflow-y:auto}
+.onb ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.onb li{display:flex;gap:12px;align-items:flex-start}
+.onb li i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--sf);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--pri)}
+.onb .col{display:grid;gap:12px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;min-height:54px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--bg);font-size:16px;line-height:1.4}
+.opt.sel{border-color:var(--pri);box-shadow:0 4px 0 var(--pri);background:var(--sf)}
+.opt.right{border-color:var(--ok);box-shadow:0 4px 0 var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);box-shadow:0 4px 0 var(--bad);background:var(--bad-bg)}
+.opt.off,.tok.off{opacity:.3;pointer-events:none;text-decoration:line-through}
+.blank{display:inline-block;min-width:64px;min-height:26px;vertical-align:middle;border-bottom:2px dashed #7cc7ff;padding:0 6px;color:#ffcf70;font:inherit;text-align:center;border-radius:4px}
+.blank.f{background:rgba(124,199,255,.16);border-bottom-style:solid}
+.pool{display:flex;flex-wrap:wrap;gap:10px}
+.tok{min-height:46px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--bg);font-family:"JetBrains Mono",monospace;font-size:14px;text-align:left;white-space:pre}
+.tok.used{opacity:.3;pointer-events:none}
+.ans{min-height:120px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.ans:empty::before{content:"Toque nas linhas abaixo para montar o código";color:var(--mut);font-size:14px;margin:auto}
+.ans .tok{width:100%;background:var(--code);color:#dbe6ff;border-color:var(--code);box-shadow:none;overflow-x:auto}
+.pool.lines{flex-direction:column}.pool.lines .tok{width:100%;overflow-x:auto}
+.lsFoot{border-top:1px solid var(--line);padding:14px 18px calc(14px + env(safe-area-inset-bottom));transition:background .2s}
+.lsFoot .in{max-width:560px;margin:0 auto}
+.fb{display:none;margin-bottom:12px;max-height:38vh;overflow-y:auto}
+.fb .fh{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.fb b{font-size:19px}
+.fb p{margin:4px 0 0;font-size:15px}
+.lsFoot.ok{background:var(--ok-bg)}.lsFoot.ok .fb{display:block}.lsFoot.ok .fb b{color:var(--ok)}
+.lsFoot.bad{background:var(--bad-bg)}.lsFoot.bad .fb{display:block}.lsFoot.bad .fb b{color:var(--bad)}
+.lsFoot.ok .big{background:var(--ok);box-shadow:0 5px 0 #0f6b46}
+.lsFoot.bad .big{background:var(--bad);box-shadow:0 5px 0 #9c2328}
+.fin{text-align:center;padding-top:16px}
+.fin>svg{width:140px;height:140px}
+.fin h2{font-size:30px}
+.fin .stats{margin-top:18px;text-align:left}
+.rev{text-align:left;margin-top:8px}
+.rev .card{background:var(--bad-bg)}
+.rev .card p{margin:6px 0 0;font-size:15px}
+.bk{text-align:left;margin:8px 0 16px}
+.bk div{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bk .mb{height:10px;background:var(--sf2);border-radius:9px;overflow:hidden}.bk .mb i{display:block;height:100%;background:var(--pri)}
+.bk span:last-child{text-align:right;font-weight:600}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(5,12,25,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .box{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.modal h3{margin:0 0 6px;font-size:20px}.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div class="ls" id="ls" role="dialog" aria-modal="true" aria-label="Lição">
+  <div class="lsTop"><button class="x" id="lsClose" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="prog"><i id="lsProg"></i></div><span class="clock" id="clock"></span></div>
+  <div class="lsBody" id="lsBody"></div>
+  <div class="lsFoot" id="lsFoot"><div class="in"><div class="fb" id="fb"></div><button class="big" id="lsBtn">Continuar</button></div></div>
+</div>
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mP"></p><div class="row"><button class="big ghost" id="mNo">Cancelar</button><button class="big" id="mYes">Confirmar</button></div></div></div>
+<div class="modal onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onbT"><div class="box"><h3 id="onbT">Bem-vindo ao Trilha Apex!</h3><p>Aqui você aprende a programar na Salesforce do zero, em lições curtas.</p>
+<ul><li><i>1</i><div>Cada lição alterna <b>explicações</b> com <b>exercícios</b>. Errou? A explicação aparece e a questão volta no fim.</div></li>
+<li><i>2</i><div>Procure as caixas <b>"Em palavras simples"</b> e o botão <b>"Entender linha por linha"</b>: eles traduzem o código para o português do dia a dia.</div></li>
+<li><i>3</i><div>Toque em <b>"Ouvir"</b> para escutar as explicações. Sons e voz ficam no Perfil.</div></li></ul>
+<p style="margin-bottom:12px"><b style="color:var(--ink)">Você já programou antes?</b></p>
+<div class="col"><button class="big" id="onbNew">Nunca programei: começar pela Lógica</button><button class="big ghost" id="onbOld">Já sei o básico: ir para o Apex</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="c/logica.js"></script>
+<script src="c/plataforma.js"></script>
+<script src="c/apex.js"></script>
+<script src="c/apex2.js"></script>
+<script src="c/apex3.js"></script>
+<script src="c/js.js"></script>
+<script src="c/lwc.js"></script>
+<script src="c/integracao.js"></script>
+<script src="c/devops.js"></script>
+<script src="c/agentforce.js"></script>
+<script src="c/extras.js"></script>
+<script>
+{
+const ORDER=["logica","plataforma","apex","js","lwc","integracao","devops","agentforce"].filter(k=>TRACKS[k]);
+const PD=["plataforma","apex","js","lwc"];
+const GLOSS=window.GLOSS||[],REF=window.REF||[],LIMS=window.LIMS||[],ROADMAP=window.ROADMAP||[];
+
+/* ---------- estado ---------- */
+const KEY="trilhaApex.v1";
+const pad2=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+const today=()=>dkey(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
+const BASE={xp:0,streak:0,best:0,last:"",day:"",dayXp:0,goal:30,done:{},right:0,tries:0,snd:true,auto:false,rate:1,track:"",bestExam:0,exams:0,badges:{}};
+let S=Object.assign({},BASE);
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+for(const k of Object.keys(S.done)){if(/^\d+-\d+$/.test(k)){S.done["apex:"+k]=1;delete S.done[k]}}
+if(!S.track||!TRACKS[S.track])S.track=Object.keys(S.done).some(k=>k.startsWith("apex:"))?"apex":"logica";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};save();
+
+const flat=[];
+ORDER.forEach(tk=>TRACKS[tk].U.forEach((u,ui)=>u.L.forEach((l,li)=>{const id=tk+":"+ui+"-"+li;l.s.forEach(s=>{s._tk=tk});flat.push({tk,ui,li,id,l})})));
+const curStreak=()=>(S.last===today()||S.last===yest())?S.streak:0;
+const dayXp=()=>S.day===today()?S.dayXp:0;
+function gain(x){
+  const t=today();if(S.day!==t){S.day=t;S.dayXp=0}
+  S.dayXp+=x;S.xp+=x;
+  if(S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak)}
+  save();
+}
+const trackLessons=tk=>flat.filter(f=>f.tk===tk);
+const trackDone=tk=>trackLessons(tk).filter(f=>S.done[f.id]).length;
+
+/* ---------- util ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
+const KW=new Set("public private protected global static void class trigger on if else for while do return new null true false try catch finally throw insert update delete upsert undelete merge implements extends with without sharing inherited this super switch when final abstract virtual override interface before after select from where limit order by and or in not like desc asc const let var function async await import export default typeof undefined get set as user".split(" "));
+function hl(code){
+  const re=/(\/\/[^\n]*|<!--[\s\S]*?-->)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|(@\w+)|(\b\d+(?:\.\d+)?L?\b)|(<\/?[a-zA-Z][\w:-]*)|([A-Za-z_$][\w$]*)|([\s\S])/g;
+  let o="",m;
+  while((m=re.exec(code))){
+    const v=esc(m[0]);
+    if(m[1])o+='<span class="cm">'+v+'</span>';
+    else if(m[2])o+='<span class="s">'+v+'</span>';
+    else if(m[3])o+='<span class="an">'+v+'</span>';
+    else if(m[4])o+='<span class="n">'+v+'</span>';
+    else if(m[5])o+='<span class="k">'+v+'</span>';
+    else if(m[6]){const w=m[6];o+=KW.has(w.toLowerCase())?'<span class="k">'+v+'</span>':/^[A-Z]/.test(w)?'<span class="t">'+v+'</span>':v}
+    else o+=v;
+  }
+  return o;
+}
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+function ask(t,p,yes,yesTxt){$("mT").textContent=t;$("mP").textContent=p;$("mYes").textContent=yesTxt||"Confirmar";$("modal").classList.add("on");$("mYes").onclick=()=>{$("modal").classList.remove("on");yes()}}
+$("mNo").onclick=()=>$("modal").classList.remove("on");
+
+/* ---------- sons ---------- */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC}
+function tone(f,d,type,t0,vol,f2){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+const SFX={
+  tap:()=>tone(430,.05,"triangle",0,.07),
+  sel:()=>tone(660,.07,"triangle",0,.1),
+  ok:()=>{tone(660,.12,"sine",0,.18);tone(990,.2,"sine",.1,.18)},
+  bad:()=>tone(260,.3,"sawtooth",0,.06,150),
+  go:()=>{tone(523,.1,"sine",0,.12);tone(784,.16,"sine",.09,.12)},
+  win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,"triangle",i*.1,.14)),
+  badge:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.18,"sine",i*.07,.12))
+};
+function play(n){if(S.snd){try{SFX[n]()}catch(e){}}}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+const IC={
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
+
+/* ---------- voz ---------- */
+const TTS="speechSynthesis" in window;
+let SAY=[];
+function sayBtn(text,cls){if(!TTS)return"";SAY.push(text);return '<button class="say '+(cls||"")+'" data-say="'+(SAY.length-1)+'" aria-label="Ouvir explicação">'+IC.spk+'Ouvir</button>'}
+function speak(t){
+  if(!TTS)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;u.rate=S.rate||1;speechSynthesis.speak(u)}catch(e){}
+}
+const hush=()=>{if(TTS)try{speechSynthesis.cancel()}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(SAY[+b.dataset.say])}},true);
+
+/* ---------- conquistas ---------- */
+const BADGES=[
+["first","Primeira lição",()=>Object.keys(S.done).length>=1],
+["ten","10 lições",()=>Object.keys(S.done).length>=10],
+["s3","3 dias seguidos",()=>S.best>=3],
+["s7","7 dias seguidos",()=>S.best>=7],
+["xp500","500 XP",()=>S.xp>=500],
+["xp2k","2.000 XP",()=>S.xp>=2000],
+["plat","Plataforma completa",()=>trackDone("plataforma")===trackLessons("plataforma").length],
+["apex","Apex completo",()=>trackDone("apex")===trackLessons("apex").length],
+["lwc","LWC completo",()=>trackDone("lwc")===trackLessons("lwc").length],
+["exam","Simulado com 80%+",()=>S.bestExam>=80],
+["exams5","5 simulados",()=>S.exams>=5],
+["all","Todas as trilhas",()=>flat.every(f=>S.done[f.id])]];
+function newBadges(){const n=[];BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[2]()){S.badges[b[0]]=1;n.push(b[1])}});if(n.length)save();return n}
+const badgeSvg=got=>'<svg viewBox="0 0 40 40"><circle cx="20" cy="17" r="13" fill="'+(got?"#ffd54a":"var(--sf2)")+'"/><path d="M13 27l-3 10 5-3 3 4 2-9M27 27l3 10-5-3-3 4-2-9" fill="'+(got?"#ff6a3d":"var(--line)")+'"/><path d="M20 10l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="'+(got?"#fff":"var(--bg)")+'"/></svg>';
+
+/* ---------- topo ---------- */
+function header(){
+  $("streakN").textContent=curStreak();$("xpN").textContent=S.xp;
+  const dx=dayXp();$("goalTxt").textContent="Meta diária "+Math.min(dx,S.goal)+"/"+S.goal+" XP";
+  $("goalBar").style.width=Math.min(100,dx/S.goal*100)+"%";
+  $("sndBtn").innerHTML=S.snd?IC.spk:IC.mute;$("sndBtn").setAttribute("aria-pressed",S.snd);
+}
+$("sndBtn").onclick=()=>{S.snd=!S.snd;save();header();renderPerfil();if(S.snd)play("sel");toast(S.snd?"Sons ligados":"Sons desligados")};
+
+/* ---------- trilhas ---------- */
+function nextId(tk){const n=trackLessons(tk).find(f=>!S.done[f.id]);return n?n.id:null}
+function renderTrilha(){
+  SAY=[];
+  const tk=S.track,T=TRACKS[tk],nx=nextId(tk);let k=0;const X=[0,52,72,52,0,-52,-72,-52];
+  let h='<div class="tracks" role="tablist" aria-label="Escolha a trilha">'+ORDER.map((id,i)=>{const n=trackLessons(id).length,d=trackDone(id);return '<button class="tc'+(id===tk?" on":"")+'" role="tab" aria-selected="'+(id===tk)+'" data-tk="'+id+'"><small>Trilha '+(i+1)+'</small><b>'+esc(TRACKS[id].t)+'</b><small>'+d+' de '+n+' lições</small><span class="mb"><i style="width:'+(d/n*100)+'%"></i></span></button>'}).join("")+'</div>';
+  h+='<p class="tdesc">'+esc(T.d)+'</p>';
+  h+=T.U.map((u,ui)=>{
+    const n=u.L.filter((l,li)=>S.done[tk+":"+ui+"-"+li]).length;
+    return '<section class="unit"><div class="uhead"><div class="n">'+(ui+1)+'</div><div><h2>'+esc(u.t)+'</h2><p>'+esc(u.d)+'</p></div><span class="pct">'+n+'/'+u.L.length+'</span></div><div class="path">'+
+    u.L.map((l,li)=>{const id=tk+":"+ui+"-"+li,st=S.done[id]?"done":id===nx?"cur":"lock";const x=X[k++%X.length];
+      return '<div class="node '+st+'" style="--x:'+x+'px"><button class="dot" data-id="'+id+'" aria-label="'+esc(l.t)+(st==="lock"?" (bloqueada)":"")+'">'+(st==="done"?IC.check:st==="cur"?IC.star:IC.lock)+'</button>'+(st==="cur"?'<span class="start">Começar</span>':'')+'<span class="lbl">'+esc(l.t)+'</span></div>'}).join("")+
+    '</div></section>'}).join("");
+  if(!nx){const i=ORDER.indexOf(tk),nt=ORDER[i+1];h+='<div class="pad"><div class="card"><h3>Trilha concluída!</h3><p>Você terminou '+esc(T.t)+'.</p>'+(nt?'<button class="big" data-tk="'+nt+'">Ir para '+esc(TRACKS[nt].t)+'</button>':'')+'</div></div>'}
+  $("vTrilha").innerHTML=h;
+  const on=$("vTrilha").querySelector(".tc.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+}
+$("vTrilha").addEventListener("click",e=>{
+  const t=e.target.closest("[data-tk]");
+  if(t){play("tap");S.track=t.dataset.tk;save();renderTrilha();window.scrollTo(0,0);return}
+  const b=e.target.closest(".dot");if(!b)return;
+  const f=flat.find(x=>x.id===b.dataset.id);
+  if(!S.done[f.id]&&f.id!==nextId(f.tk)){play("bad");return toast("Conclua a lição anterior para liberar esta.")}
+  start({id:f.id,t:TRACKS[f.tk].t+" · "+f.l.t,s:f.l.s},{xp:10});
+});
+
+/* ---------- praticar ---------- */
+const exPool=f=>{const p=[];flat.forEach(x=>{if(f(x))x.l.s.forEach(s=>{if(s.y!=="learn")p.push(s)})});return p};
+function renderPraticar(){
+  const rev=exPool(x=>S.done[x.id]);
+  const pd=exPool(x=>PD.includes(x.tk)),all=exPool(()=>true);
+  $("vPraticar").innerHTML='<h1>Praticar</h1><p>Revise o que já aprendeu ou teste-se com um simulado.</p>'+
+  '<div class="card"><h3>Revisão rápida</h3><p>'+(rev.length?"8 exercícios sorteados das lições que você já concluiu. Cada acerto vale 5 XP.":"Conclua uma lição para liberar a revisão.")+'</p><button class="big" id="goRev"'+(rev.length?"":" disabled")+'>Começar revisão</button></div>'+
+  '<div class="card"><h3>Simulado Platform Developer</h3><p>20 questões de Plataforma, Apex, JavaScript e LWC, cronometradas e sem correção na hora, como numa prova. No fim você vê o resultado por assunto e a explicação de cada erro. Vale 2 XP por acerto.</p><button class="big" id="goPd">Começar simulado</button></div>'+
+  '<div class="card"><h3>Simulado geral</h3><p>20 questões de todas as trilhas, incluindo integrações, ferramentas e Agentforce.</p><button class="big ghost" id="goAll">Começar simulado geral</button></div>'+
+  '<div class="stats"><div class="stat"><b>'+S.bestExam+'%</b><span>Melhor simulado</span></div><div class="stat"><b>'+S.exams+'</b><span>Simulados feitos</span></div></div>';
+  $("goRev").onclick=()=>start({id:"pratica",t:"Revisão rápida",s:shuf(rev).slice(0,8)},{xp:5});
+  $("goPd").onclick=()=>start({id:"exam",t:"Simulado Platform Developer",s:shuf(pd).slice(0,20)},{xp:2,exam:true});
+  $("goAll").onclick=()=>start({id:"exam",t:"Simulado geral",s:shuf(all).slice(0,20)},{xp:2,exam:true});
+}
+
+/* ---------- glossário e referência ---------- */
+function renderGloss(){
+  $("vGloss").innerHTML='<h1>Glossário</h1><p>'+GLOSS.length+' termos do mundo Salesforce, explicados em poucas palavras.</p><input class="search" id="gq" type="search" placeholder="Buscar termo" aria-label="Buscar termo"><div id="gl"></div>';
+  const draw=q=>{SAY=[];q=(q||"").toLowerCase();const r=GLOSS.filter(g=>(g[0]+" "+g[1]).toLowerCase().includes(q));
+    $("gl").innerHTML=r.length?r.map(g=>'<div class="term"><div><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span></div>'+sayBtn(g[0]+". "+g[1],"sm")+'</div>').join(""):'<p class="empty">Nenhum termo encontrado.</p>'};
+  draw("");$("gq").oninput=e=>draw(e.target.value);
+}
+function renderRef(){
+  $("vRef").innerHTML='<h1>Referência</h1><p>Roteiro de estudos, trechos para copiar e limites da plataforma.</p>'+
+  '<div class="card"><h3>Roteiro para se tornar dev Salesforce</h3><ol class="road">'+ROADMAP.map(r=>'<li><div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div></li>').join("")+'</ol></div>'+
+  REF.map((r,i)=>'<div class="card"><h3>'+esc(r[0])+'</h3><p>'+esc(r[1])+'</p><div class="cwrap"><pre class="c">'+hl(r[2])+'</pre><button class="copy" data-c="'+i+'">Copiar</button></div></div>').join("")+
+  '<div class="card"><h3>Governor limits</h3><p>Por transação.</p><table class="lim"><tbody>'+LIMS.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join("")+'</tbody></table></div>';
+}
+$("vRef").addEventListener("click",e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  navigator.clipboard.writeText(REF[+b.dataset.c][2]).then(()=>{b.textContent="Copiado";play("sel")},()=>{b.textContent="Indisponível"}).finally(()=>setTimeout(()=>b.textContent="Copiar",1500));
+});
+
+/* ---------- perfil ---------- */
+function renderPerfil(){
+  const n=Object.keys(S.done).length,acc=S.tries?Math.round(S.right/S.tries*100):0,lv=Math.floor(S.xp/100)+1;
+  const sw=(id,t,d,on)=>'<div class="sw"><div>'+t+'<small>'+d+'</small></div><button class="tg" role="switch" aria-checked="'+on+'" id="'+id+'" aria-label="'+t+'"></button></div>';
+  $("vPerfil").innerHTML='<h1>Seu progresso</h1><p>Um pouco todo dia vale mais que muito de vez em quando.</p>'+
+  '<div class="card"><h3>Nível '+lv+'</h3><p style="margin:0">'+(S.xp%100)+' de 100 XP para o nível '+(lv+1)+'</p><div class="lvl"><i style="width:'+(S.xp%100)+'%"></i></div></div><div class="stats">'+
+  [[S.xp,"XP total"],[curStreak()+" dias","Sequência atual"],[S.best+" dias","Melhor sequência"],[n+"/"+flat.length,"Lições concluídas"],[acc+"%","Acertos de primeira"],[S.bestExam+"%","Melhor simulado"]].map(s=>'<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+
+  '</div><div class="card"><h3>Conquistas</h3><p>'+Object.keys(S.badges).length+' de '+BADGES.length+' desbloqueadas</p><div class="badges">'+BADGES.map(b=>{const g=!!S.badges[b[0]];return '<div class="bd'+(g?" got":"")+'">'+badgeSvg(g)+esc(b[1])+'</div>'}).join("")+'</div></div>'+
+  '<div class="card"><h3>Sons e voz</h3>'+sw("tSnd","Efeitos sonoros","Sons de acerto, erro e conclusão",S.snd)+(TTS?sw("tAuto","Ler explicações automaticamente","Cada explicação é lida em voz alta ao abrir",S.auto)+'<div class="sw"><div>Velocidade da voz</div></div><div class="seg" style="margin-bottom:6px">'+[[.85,"Devagar"],[1,"Normal"],[1.2,"Rápida"]].map(r=>'<button data-r="'+r[0]+'" class="'+(S.rate===r[0]?"on":"")+'">'+r[1]+'</button>').join("")+'</div>':'<p style="margin:8px 0 0">A leitura em voz alta não está disponível neste navegador.</p>')+'</div>'+
+  '<div class="card"><h3>Meta diária</h3><p>Quanto XP você quer ganhar por dia?</p><div class="seg">'+[10,20,30,50].map(g=>'<button data-g="'+g+'" class="'+(S.goal===g?"on":"")+'">'+g+'</button>').join("")+'</div></div>'+
+  '<button class="big ghost" id="howB" style="margin-bottom:14px">Como usar o app</button><button class="danger" id="reset">Apagar progresso</button>';
+  const V=$("vPerfil");
+  V.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();play("sel");renderPerfil();header()});
+  V.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rate=+b.dataset.r;save();renderPerfil();speak("Esta é a velocidade da voz.")});
+  $("howB").onclick=()=>{play("tap");onb()};
+  $("tSnd").onclick=()=>{S.snd=!S.snd;save();header();renderPerfil();play("sel")};
+  if($("tAuto"))$("tAuto").onclick=()=>{S.auto=!S.auto;save();renderPerfil();play("sel");if(S.auto)speak("Leitura automática ligada.")};
+  $("reset").onclick=()=>ask("Apagar progresso?","XP, sequência, conquistas e lições concluídas voltam ao zero. Não dá para desfazer.",()=>{const keep={goal:S.goal,snd:S.snd,auto:S.auto,rate:S.rate,track:S.track};S=Object.assign({},BASE,keep,{done:{},badges:{}});save();all();toast("Progresso apagado")},"Apagar");
+}
+
+let VIEW="Trilha";
+function show(v){VIEW=v;hush();document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v"+v));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(v==="Gloss")renderGloss();window.scrollTo(0,0)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{play("tap");show(b.dataset.v)});
+function all(){header();renderTrilha();renderPraticar();renderGloss();renderRef();renderPerfil()}
+
+/* ---------- motor de lição ---------- */
+let L=null,clockT=null;
+function start(lesson,opt){
+  if(!lesson.s.length)return toast("Nada para praticar ainda.");
+  L={lesson,q:lesson.s.slice(),total:lesson.s.length,done:0,xpEach:opt.xp,exam:!!opt.exam,xp:0,first:0,ex:lesson.s.filter(s=>s.y!=="learn").length,missed:new Set(),log:[],t0:Date.now()};
+  play("go");
+  $("ls").classList.add("on");document.body.style.overflow="hidden";
+  clearInterval(clockT);$("clock").textContent="";
+  if(L.exam){const tick=()=>{if(!L)return;const s=Math.floor((Date.now()-L.t0)/1000);$("clock").textContent=pad2(Math.floor(s/60))+":"+pad2(s%60)};tick();clockT=setInterval(tick,1000)}
+  step();
+}
+function close(){hush();clearInterval(clockT);$("ls").classList.remove("on");document.body.style.overflow="";L=null;all()}
+$("lsClose").onclick=()=>{if(!L||L.fin)return close();ask("Sair agora?","O progresso desta sessão será perdido.",close,"Sair")};
+function setFoot(state,html,label,dis){const f=$("lsFoot");f.className="lsFoot"+(state?" "+state:"");$("fb").innerHTML=html||"";const b=$("lsBtn");b.textContent=label;b.disabled=!!dis}
+function lineBox(code,ll){
+  if(!ll||!ll.length)return"";
+  const used=new Set(),parts=[];
+  const rows=code.split("\n").filter(x=>x.trim()).map(line=>{
+    let ex="";for(let i=0;i<ll.length;i++){if(!used.has(i)&&line.includes(ll[i][0])){used.add(i);ex=ll[i][1];break}}
+    const t=line.trim();
+    if(!ex){if(/^[\])};]+$/.test(t))ex="Fecha o bloco que foi aberto acima.";else if(t.startsWith("//"))ex="Comentário: o computador ignora; serve para explicar."}
+    if(ex)parts.push(ex);
+    return '<div class="ln"><pre class="c">'+hl(t)+'</pre>'+(ex?'<p>'+esc(ex)+'</p>':'')+'</div>';
+  }).join("");
+  return '<button class="llbtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Entender linha por linha</span></button><div class="llbox">'+sayBtn(parts.join(" "),"sm")+'<div style="height:10px"></div>'+rows+'</div>';
+}
+const more=(m,open)=>m?'<details class="more"'+(open?" open":"")+'><summary>'+IC.chev+'Explicação detalhada</summary><div><p>'+m+'</p>'+sayBtn(plain(m),"sm")+'</div></details>':"";
+function step(){
+  hush();SAY=[];
+  $("lsProg").style.width=(L.done/L.total*100)+"%";
+  const s=L.q[0];L.ans=null;L.checked=false;L.hinted=false;const B=$("lsBody");B.scrollTop=0;
+  if(!s)return finish();
+  if(s.y==="learn"){
+    const txt=s.h+". "+plain(s.p);
+    const simple=s.b?'<div class="simple">'+IC.bulb+'<div><b>Em palavras simples</b>'+s.b+'</div></div>':"";
+    B.innerHTML='<div class="lhd"><span class="tag">Aprenda</span>'+sayBtn(txt+(s.b?" Em palavras simples: "+plain(s.b):""))+'</div><h2>'+esc(s.h)+'</h2><p class="txt">'+s.p+'</p>'+simple+(s.c?'<pre class="c">'+hl(s.c)+'</pre>'+lineBox(s.c,s.ll):"")+more(s.m);
+    const lb=B.querySelector(".llbtn");if(lb)lb.onclick=()=>{const bx=B.querySelector(".llbox");const on=bx.classList.toggle("on");lb.setAttribute("aria-expanded",on);lb.lastChild.textContent=on?"Esconder explicação das linhas":"Entender linha por linha";play("tap");if(on)bx.scrollIntoView({behavior:"smooth",block:"nearest"})};
+    setFoot("","","Continuar");
+    if(S.auto)speak(txt+(s.b?" "+plain(s.b):""));
+    return;
+  }
+  const lbl={mc:"Escolha",fill:"Complete",order:"Organize"}[s.y];
+  const canHint=!L.exam&&((s.y==="mc"&&s.o.length>2)||(s.y==="fill"&&s.o.length>2));
+  let h='<div class="lhd"><span class="tag">'+(L.exam?"Questão "+(L.done+1)+" de "+L.total:lbl)+'</span>'+(canHint?'<button class="hint" id="hintB">'+IC.bulb+'Dica</button>':"")+'</div><h2>'+esc(s.q)+'</h2>';
+  const go=L.exam?"Confirmar":"Verificar";
+  if(s.y==="mc"){
+    if(s.c)h+='<pre class="c">'+hl(s.c)+'</pre>';
+    h+='<div class="opts">'+shuf(s.o.map((t,i)=>i)).map(i=>'<button class="opt'+(/[;{}()=<>.]/.test(s.o[i])&&s.o[i].length<60?" mono":"")+'" data-i="'+i+'">'+esc(s.o[i])+'</button>').join("")+'</div>';
+    B.innerHTML=h;
+    B.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(L.checked)return;play("sel");B.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");L.ans=+b.dataset.i;setFoot("","",go)});
+    setFoot("","",go,true);
+    if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");const wr=shuf([...B.querySelectorAll(".opt")].filter(b=>+b.dataset.i!==s.a&&+b.dataset.i!==L.ans));wr.slice(0,s.o.length>3?2:1).forEach(b=>b.classList.add("off"));$("hintB").disabled=true};
+  }else if(s.y==="fill"){
+    L.ans=s.a.map(()=>null);L.tok=shuf(s.o.map((t,i)=>i));L.off=[];
+    B.innerHTML=h+'<pre class="c" id="fc"></pre><div class="pool" id="pl"></div>';
+    const draw=()=>{
+      const parts=s.c.split("___");let o="";
+      parts.forEach((p,i)=>{o+=hl(p);if(i<parts.length-1){const v=L.ans[i];o+='<button class="blank'+(v!==null?" f":"")+'" data-b="'+i+'" aria-label="Lacuna '+(i+1)+'">'+(v!==null?esc(s.o[v]):"&nbsp;")+'</button>'}});
+      $("fc").innerHTML=o;
+      $("pl").innerHTML=L.tok.map(i=>'<button class="tok'+(L.ans.includes(i)?" used":"")+(L.off.includes(i)?" off":"")+'" data-t="'+i+'">'+esc(s.o[i])+'</button>').join("");
+      $("fc").querySelectorAll(".blank").forEach(b=>b.onclick=()=>{if(L.checked)return;play("tap");L.ans[+b.dataset.b]=null;draw()});
+      $("pl").querySelectorAll(".tok").forEach(b=>b.onclick=()=>{if(L.checked)return;const e=L.ans.indexOf(null);if(e<0)return;play("sel");L.ans[e]=+b.dataset.t;draw()});
+      setFoot("","",go,L.ans.includes(null));
+    };draw();
+    if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");const wr=shuf(s.o.map((t,i)=>i).filter(i=>!s.a.includes(s.o[i])&&!L.ans.includes(i)));L.off=wr.slice(0,s.o.length>3?2:1);draw();$("hintB").disabled=true};
+  }else{
+    let o;do{o=shuf(s.l.map((t,i)=>i))}while(s.l.length>1&&o.every((v,i)=>v===i));
+    L.ans=[];L.tok=o;
+    B.innerHTML=h+'<div class="ans" id="an"></div><div class="pool lines" id="pl"></div>';
+    const draw=()=>{
+      $("an").innerHTML=L.ans.map((i,k)=>'<button class="tok" data-k="'+k+'">'+esc(s.l[i])+'</button>').join("");
+      $("pl").innerHTML=L.tok.map(i=>'<button class="tok'+(L.ans.includes(i)?" used":"")+'" data-t="'+i+'">'+esc(s.l[i])+'</button>').join("");
+      $("an").querySelectorAll(".tok").forEach(b=>b.onclick=()=>{if(L.checked)return;play("tap");L.ans.splice(+b.dataset.k,1);draw()});
+      $("pl").querySelectorAll(".tok").forEach(b=>b.onclick=()=>{if(L.checked)return;play("sel");L.ans.push(+b.dataset.t);draw()});
+      setFoot("","",go,L.ans.length<s.l.length);
+    };draw();
+  }
+}
+function grade(s){
+  if(s.y==="mc")return{ok:L.ans===s.a,right:s.o[s.a],given:s.o[L.ans]};
+  if(s.y==="fill")return{ok:L.ans.every((v,i)=>s.o[v]===s.a[i]),right:s.a.join(", "),given:L.ans.map(v=>s.o[v]).join(", ")};
+  return{ok:L.ans.every((v,i)=>s.l[v]===s.l[i]),right:s.l.join("\n"),given:""};
+}
+function check(){
+  const s=L.q[0],g=grade(s);
+  L.checked=true;
+  if(L.exam){
+    L.log.push({s,ok:g.ok,right:g.right,given:g.given});
+    if(g.ok)L.xp+=L.xpEach;
+    play("tap");L.q.shift();L.done++;return step();
+  }
+  if(s.y==="mc")$("lsBody").querySelectorAll(".opt").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
+  const firstTime=!L.missed.has(s);
+  if(firstTime){S.tries++;if(g.ok){S.right++;L.first++}}
+  if(g.ok)L.xp+=firstTime?L.xpEach:Math.ceil(L.xpEach/2);else L.missed.add(s);
+  save();
+  g.ok?play("ok"):(play("bad"),buzz());
+  const msg=g.ok?["Muito bem!","Mandou bem!","Isso aí!","Perfeito!","Excelente!"][Math.floor(Math.random()*5)]:"Quase lá!";
+  let fb='<div class="fh"><b>'+msg+'</b>'+sayBtn((g.ok?"":"Resposta certa: "+g.right.replace(/\n/g," ")+". ")+s.w,"sm")+'</div><p>'+esc(s.w)+'</p>';
+  if(!g.ok&&s.y!=="order")fb+='<p>Resposta certa: <code>'+esc(g.right)+'</code></p>';
+  if(!g.ok)fb+='<p>Errar faz parte de aprender. Esta questão volta no fim da lição.</p>';
+  setFoot(g.ok?"ok":"bad",fb,"Continuar");
+  if(S.auto)speak((g.ok?msg+" ":"Quase lá. ")+s.w);
+  L.lastOk=g.ok;
+}
+$("lsBtn").onclick=()=>{
+  if(!L)return;
+  if(L.fin)return close();
+  const s=L.q[0];
+  if(s.y==="learn"){play("tap");L.q.shift();L.done++;return step()}
+  if(!L.checked)return check();
+  L.q.shift();
+  if(L.lastOk)L.done++;else L.q.push(s);
+  step();
+};
+function finish(){
+  hush();clearInterval(clockT);L.fin=true;SAY=[];
+  const isLesson=L.lesson.id!=="pratica"&&L.lesson.id!=="exam";
+  const bonus=isLesson?10:0,total=L.xp+bonus;
+  const wasDoneBefore=!!S.done[L.lesson.id];
+  gain(total);
+  if(isLesson)S.done[L.lesson.id]=1;
+  let body="",title,acc;
+  if(L.exam){
+    const right=L.log.filter(x=>x.ok).length;acc=Math.round(right/L.log.length*100);
+    S.exams++;S.bestExam=Math.max(S.bestExam,acc);S.tries+=L.log.length;S.right+=right;
+    const by={};L.log.forEach(x=>{const k=x.s._tk;by[k]=by[k]||[0,0];by[k][1]++;if(x.ok)by[k][0]++});
+    const secs=Math.floor((Date.now()-L.t0)/1000);
+    title=acc>=65?"Bom resultado!":"Continue treinando!";
+    body='<p class="txt" style="color:var(--mut)">'+esc(L.lesson.t)+' · '+right+' de '+L.log.length+' em '+pad2(Math.floor(secs/60))+':'+pad2(secs%60)+'</p>'+
+    '<div class="stats"><div class="stat"><b>'+acc+'%</b><span>Acertos</span></div><div class="stat"><b>+'+total+' XP</b><span>Ganhos agora</span></div></div>'+
+    '<div class="card bk"><h3>Por assunto</h3>'+Object.keys(by).map(k=>{const p=Math.round(by[k][0]/by[k][1]*100);return '<div><span>'+esc(TRACKS[k].t)+'</span><span class="mb"><i style="width:'+p+'%"></i></span><span>'+by[k][0]+'/'+by[k][1]+'</span></div>'}).join("")+'</div>';
+    const wrong=L.log.filter(x=>!x.ok);
+    body+=wrong.length?'<div class="rev"><h3 style="margin:0 0 10px">Revise seus erros</h3>'+wrong.map(x=>'<div class="card"><b>'+esc(x.s.q)+'</b>'+(x.s.c?'<pre class="c" style="margin:10px 0 0">'+hl(x.s.c)+'</pre>':"")+(x.given?'<p>Sua resposta: <code>'+esc(x.given)+'</code></p>':"")+(x.s.y!=="order"?'<p>Certa: <code>'+esc(x.right)+'</code></p>':"")+'<p>'+esc(x.s.w)+'</p><p>'+sayBtn((x.s.y!=="order"?"Resposta certa: "+x.right+". ":"")+x.s.w,"sm")+'</p></div>').join("")+'</div>':'<p class="txt">Nenhum erro. Gabaritou!</p>';
+    body+='<p style="color:var(--mut);font-size:14px">Simulado de treino feito com as questões do app. As provas oficiais têm outro formato e outras questões.</p>';
+  }else{
+    acc=L.ex?Math.round(L.first/L.ex*100):100;
+    title=isLesson?"Lição concluída!":"Revisão concluída!";
+    body='<p class="txt" style="color:var(--mut)">'+esc(L.lesson.t)+(wasDoneBefore?" (revisada)":"")+'</p><div class="stats">'+
+    [["+"+total+" XP","Ganhos agora"],[acc+"%","Acertos de primeira"],[curStreak()+" dias","Sequência"],[Math.min(dayXp(),S.goal)+"/"+S.goal,"Meta de hoje"]].map(s=>'<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+'</div>';
+  }
+  save();
+  $("lsProg").style.width="100%";
+  $("lsBody").innerHTML='<div class="fin"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="var(--sf)"/><path d="M38 90h64a18 18 0 0 0 2-35.9A24 24 0 0 0 41 57a17 17 0 0 0-3 33z" fill="var(--pri)"/><path d="M56 72l10 10 20-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="36" r="6" fill="#ff6a3d"/><circle cx="26" cy="44" r="4" fill="#ffd54a"/><circle cx="118" cy="98" r="4" fill="#ffd54a"/></svg><h2>'+title+'</h2>'+body+'</div>';
+  setFoot("","",isLesson?"Voltar à trilha":"Concluir");
+  play("win");
+  const nb=newBadges();
+  if(nb.length)setTimeout(()=>{play("badge");toast("Conquista desbloqueada: "+nb.join(", "))},900);
+  if(S.auto)speak(title+" Você ganhou "+total+" pontos de experiência.");
+}
+
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&L&&!$("lsBtn").disabled&&!e.target.closest(".opt,.tok,.blank,.say,.hint,summary,input")){e.preventDefault();$("lsBtn").click()}});
+if(TTS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+function onb(){$("onb").classList.add("on")}
+const onbDone=tk=>{S.onb=1;S.track=tk;save();$("onb").classList.remove("on");play("go");show("Trilha");renderTrilha()};
+$("onbNew").onclick=()=>onbDone("logica");
+$("onbOld").onclick=()=>onbDone(S.track==="logica"?"apex":S.track);
+all();
+if(!S.onb)onb();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+name: Gerar executáveis
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.nome }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            nome: Windows
+            icone: packaging/icon.ico
+            instalador: exe
+            extra: --win-menu --win-shortcut --win-dir-chooser
+          - os: macos-latest
+            nome: macOS
+            icone: packaging/icon.icns
+            instalador: dmg
+            extra: ""
+          - os: ubuntu-latest
+            nome: Linux
+            icone: packaging/icon.png
+            instalador: deb
+            extra: --linux-shortcut
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Compilar o .jar
+        run: mvn -B package
+
+      - name: Definir versão
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$V" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]; then
+            echo "VERSAO=$V" >> "$GITHUB_ENV"
+          else
+            echo "VERSAO=1.0.0" >> "$GITHUB_ENV"
+          fi
+          mkdir -p pkg dist out
+          cp target/trilha-apex.jar pkg/
+
+      - name: Gerar app com Java embutido (jpackage)
+        run: |
+          jpackage --type app-image \
+            --name TrilhaApex \
+            --input pkg --main-jar trilha-apex.jar \
+            --main-class br.com.trilhaapex.TrilhaApex \
+            --dest dist --app-version "$VERSAO" \
+            --vendor "Trilha Apex" \
+            --description "App para aprender a programar na Salesforce" \
+            --icon "${{ matrix.icone }}" \
+            --add-modules java.base,java.desktop,jdk.httpserver \
+            --jlink-options "--strip-debug --no-man-pages --no-header-files --strip-native-commands"
+
+      - name: Compactar (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist/TrilhaApex -DestinationPath out/TrilhaApex-Windows-portatil.zip
+
+      - name: Compactar (macOS)
+        if: runner.os == 'macOS'
+        run: cd dist && ditto -c -k --keepParent TrilhaApex.app ../out/TrilhaApex-macOS.zip
+
+      - name: Compactar (Linux)
+        if: runner.os == 'Linux'
+        run: cd dist && tar -czf ../out/TrilhaApex-Linux.tar.gz TrilhaApex
+
+      - name: Gerar instalador (${{ matrix.instalador }})
+        continue-on-error: true
+        run: |
+          jpackage --type ${{ matrix.instalador }} \
+            --name TrilhaApex \
+            --app-image dist/$( [[ "$RUNNER_OS" == "macOS" ]] && echo TrilhaApex.app || echo TrilhaApex ) \
+            --dest out --app-version "$VERSAO" \
+            --vendor "Trilha Apex" \
+            ${{ matrix.extra }}
+
+      - name: Copiar o .jar
+        if: runner.os == 'Linux'
+        run: cp target/trilha-apex.jar out/trilha-apex.jar
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrilhaApex-${{ matrix.nome }}
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    name: Publicar release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: arquivos
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: arquivos/*
+          generate_release_notes: true
