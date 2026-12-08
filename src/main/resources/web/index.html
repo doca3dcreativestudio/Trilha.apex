@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trilha Apex</title>
-<meta name="claude:search" content="App para aprender a programar na Salesforce, em português, com trilhas de Lógica de programação para iniciantes, Plataforma, Apex, JavaScript, LWC, Integrações, Ferramentas e Agentforce. O aluno faz lições curtas com explicações em palavras simples, código explicado linha por linha que podem ser ouvidas em voz alta, exercícios de múltipla escolha, completar código e ordenar linhas, com sons, XP, sequência de dias, simulados de certificação, glossário e conquistas. Visual de app de celular em azul com detalhes em coral, no estilo de apps como Mimo ou Duolingo.">
+<meta name="claude:search" content="App para aprender a programar na Salesforce, em português, com trilhas de Lógica de programação para iniciantes, Plataforma, Apex, JavaScript, LWC, Integrações, Ferramentas e Agentforce. O aluno é acompanhado pela mascote Nuvi, com frases de incentivo, missões do dia, baú diário, combos e confete; faz lições curtas com explicações em palavras simples, código explicado linha por linha que podem ser ouvidas em voz alta, exercícios de múltipla escolha, completar código e ordenar linhas, com sons, XP, sequência de dias, simulados de certificação, glossário e conquistas. Visual de app de celular em azul com detalhes em coral, no estilo de apps como Mimo ou Duolingo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -247,9 +247,59 @@ details.more p{margin:0 0 10px}
 .modal .row{display:flex;gap:10px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.lxp{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:#c98a00;font-size:15px;white-space:nowrap}
+.lxp svg{width:18px;height:18px}
+.bump{animation:bump .45s}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.xpf{position:fixed;z-index:60;pointer-events:none;font-weight:800;font-size:24px;color:#ffb300;text-shadow:0 2px 0 #8a5a00,0 0 14px rgba(255,213,74,.7);animation:rise 1.25s ease-out forwards;white-space:nowrap}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
+.opt.right{animation:pop .35s}.opt.wrong,.shake{animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.combo{display:inline-block;background:linear-gradient(90deg,#ff6a3d,#ffb300);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-left:6px;vertical-align:middle;animation:bump .5s}
+.coach{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translate(-50%,-24px);opacity:0;z-index:55;display:flex;align-items:center;gap:10px;width:min(92vw,500px);background:var(--bg);color:var(--ink);border:2px solid var(--pri);border-radius:18px;padding:10px 14px 10px 8px;box-shadow:0 12px 32px rgba(5,20,50,.28);transition:transform .4s cubic-bezier(.2,1.5,.4,1),opacity .3s;pointer-events:none;text-align:left;cursor:pointer}
+.coach.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.coach .nuvi{width:62px;height:52px;flex:none}
+.coach b{display:block;font-size:13px;color:var(--pri)}
+.coach span{font-size:15px;line-height:1.35;display:block}
+.nuvi{animation:float 3s ease-in-out infinite;overflow:visible}
+@keyframes float{50%{transform:translateY(-4px)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:58}
+.celeb{position:fixed;inset:0;z-index:57;background:rgba(5,12,25,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.celeb.on{display:flex}
+.celeb .box{background:var(--bg);border-radius:24px;padding:24px 22px;text-align:center;width:min(100%,400px);animation:popin .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes popin{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.celeb .nuvi{width:160px;height:134px}
+.celeb h3{font-size:30px;margin:4px 0 6px;line-height:1.1}
+.celeb p{color:var(--mut);margin:0 0 18px}
+.daily{margin:16px 16px 0;background:var(--sf);border-radius:18px;padding:14px 16px 8px}
+.daily .dh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.daily h3{margin:0;font-size:17px;flex:1}
+.chest{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;background:linear-gradient(90deg,#ffb300,#ff6a3d);color:#fff;font-weight:700;font-size:14px;animation:wiggle 2.4s infinite;white-space:nowrap}
+.chest svg{width:20px;height:20px}
+@keyframes wiggle{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(-7deg)}90%{transform:rotate(7deg)}95%{transform:rotate(-3deg)}}
+.ms{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ms:first-of-type{border-top:0}
+.ms>span{font-size:14px;line-height:1.3}
+.ms small{color:var(--mut);font-size:12px;white-space:nowrap;margin-left:4px}
+.ms .mb{height:8px;background:var(--sf2);border-radius:9px;overflow:hidden}
+.ms .mb i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ff6a3d);border-radius:9px;transition:width .6s}
+.ms .side{grid-column:2;grid-row:1/3;text-align:right}
+.claim{min-height:40px;padding:0 12px;border-radius:12px;background:var(--ok);color:#fff;font-weight:700;font-size:13px;animation:bump 1.4s infinite;white-space:nowrap}
+.ms .okm{color:var(--ok);font-weight:700;font-size:13px}
+.ms .rw{color:#c98a00;font-size:13px;font-weight:700;white-space:nowrap}
+.fin .nuvi{width:170px;height:142px}
+.fin .stat{animation:fadeup .5s both}.fin .stat:nth-child(2){animation-delay:.12s}.fin .stat:nth-child(3){animation-delay:.24s}.fin .stat:nth-child(4){animation-delay:.36s}
+@keyframes fadeup{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.tip{display:flex;gap:12px;text-align:left;background:var(--sf);border-radius:16px;padding:12px 14px;margin:4px 0 14px;font-size:15px;align-items:center}
+.tip .nuvi{width:56px;height:46px;flex:none}
+.tip b{color:var(--pri);display:block;font-size:13px}
+.next{margin:6px 0 10px}
+.prog i{background:linear-gradient(90deg,var(--ok),#7be0b0)}
+.dot{transition:transform .15s}.node.done .dot:hover,.node.cur .dot:hover{transform:scale(1.06)}
 </style>
 <div class="ls" id="ls" role="dialog" aria-modal="true" aria-label="Lição">
-  <div class="lsTop"><button class="x" id="lsClose" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="prog"><i id="lsProg"></i></div><span class="clock" id="clock"></span></div>
+  <div class="lsTop"><button class="x" id="lsClose" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="prog"><i id="lsProg"></i></div><span class="lxp" id="lxp"></span><span class="clock" id="clock"></span></div>
   <div class="lsBody" id="lsBody"></div>
   <div class="lsFoot" id="lsFoot"><div class="in"><div class="fb" id="fb"></div><button class="big" id="lsBtn">Continuar</button></div></div>
 </div>
@@ -260,6 +310,9 @@ details.more p{margin:0 0 10px}
 <li><i>3</i><div>Toque em <b>"Ouvir"</b> para escutar as explicações. Sons e voz ficam no Perfil.</div></li></ul>
 <p style="margin-bottom:12px"><b style="color:var(--ink)">Você já programou antes?</b></p>
 <div class="col"><button class="big" id="onbNew">Nunca programei: começar pela Lógica</button><button class="big ghost" id="onbOld">Já sei o básico: ir para o Apex</button></div></div></div>
+<div class="coach" id="coach" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="celeb" id="celeb" role="dialog" aria-modal="true" aria-label="Comemoração"><div class="box" id="celebBox"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="c/logica.js"></script>
@@ -285,7 +338,7 @@ const pad2=n=>String(n).padStart(2,"0");
 const dkey=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
 const today=()=>dkey(new Date());
 const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
-const BASE={xp:0,streak:0,best:0,last:"",day:"",dayXp:0,goal:30,done:{},right:0,tries:0,snd:true,auto:false,rate:1,track:"",bestExam:0,exams:0,badges:{}};
+const BASE={xp:0,streak:0,best:0,last:"",day:"",dayXp:0,goal:30,done:{},right:0,tries:0,snd:true,auto:false,rate:1,track:"",bestExam:0,exams:0,badges:{},m:null,chest:""};
 let S=Object.assign({},BASE);
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 for(const k of Object.keys(S.done)){if(/^\d+-\d+$/.test(k)){S.done["apex:"+k]=1;delete S.done[k]}}
@@ -296,10 +349,10 @@ const flat=[];
 ORDER.forEach(tk=>TRACKS[tk].U.forEach((u,ui)=>u.L.forEach((l,li)=>{const id=tk+":"+ui+"-"+li;l.s.forEach(s=>{s._tk=tk});flat.push({tk,ui,li,id,l})})));
 const curStreak=()=>(S.last===today()||S.last===yest())?S.streak:0;
 const dayXp=()=>S.day===today()?S.dayXp:0;
-function gain(x){
+function gain(x,bonus){
   const t=today();if(S.day!==t){S.day=t;S.dayXp=0}
   S.dayXp+=x;S.xp+=x;
-  if(S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak)}
+  if(!bonus&&S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak)}
   save();
 }
 const trackLessons=tk=>flat.filter(f=>f.tk===tk);
@@ -327,7 +380,7 @@ function hl(code){
 }
 const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
-function ask(t,p,yes,yesTxt){$("mT").textContent=t;$("mP").textContent=p;$("mYes").textContent=yesTxt||"Confirmar";$("modal").classList.add("on");$("mYes").onclick=()=>{$("modal").classList.remove("on");yes()}}
+function ask(t,p,yes,yesTxt,noTxt){$("mT").textContent=t;$("mP").textContent=p;$("mYes").textContent=yesTxt||"Confirmar";$("mNo").textContent=noTxt||"Cancelar";$("modal").classList.add("on");$("mYes").onclick=()=>{$("modal").classList.remove("on");yes()}}
 $("mNo").onclick=()=>$("modal").classList.remove("on");
 
 /* ---------- sons ---------- */
@@ -341,7 +394,11 @@ const SFX={
   bad:()=>tone(260,.3,"sawtooth",0,.06,150),
   go:()=>{tone(523,.1,"sine",0,.12);tone(784,.16,"sine",.09,.12)},
   win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,"triangle",i*.1,.14)),
-  badge:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.18,"sine",i*.07,.12))
+  badge:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.18,"sine",i*.07,.12)),
+  coin:()=>{tone(988,.08,"square",0,.05);tone(1319,.16,"square",.07,.05)},
+  combo:()=>[660,880,1100,1320].forEach((f,i)=>tone(f,.09,"triangle",i*.05,.1)),
+  level:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.22,"triangle",i*.1,.13)),
+  chest:()=>{tone(392,.1,"sine",0,.12);tone(587,.1,"sine",.1,.12);tone(784,.3,"sine",.2,.14);tone(1175,.3,"triangle",.32,.08)}
 };
 function play(n){if(S.snd){try{SFX[n]()}catch(e){}}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
@@ -365,7 +422,7 @@ function speak(t){
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;u.rate=S.rate||1;speechSynthesis.speak(u)}catch(e){}
 }
 const hush=()=>{if(NATIVE){try{AndroidTTS.stop()}catch(e){}return}if(TTS)try{speechSynthesis.cancel()}catch(e){}};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(SAY[+b.dataset.say])}},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(SAY[+b.dataset.say]);ev("listen")}},true);
 
 /* ---------- conquistas ---------- */
 const BADGES=[
@@ -386,7 +443,11 @@ const badgeSvg=got=>'<svg viewBox="0 0 40 40"><circle cx="20" cy="17" r="13" fil
 
 /* ---------- topo ---------- */
 function header(){
-  $("streakN").textContent=curStreak();$("xpN").textContent=S.xp;
+  const xe=$("xpN"),se=$("streakN"),cs=curStreak();
+  if(xe.dataset.v===undefined)xe.textContent=S.xp;else if(+xe.dataset.v!==S.xp){countUp(xe,+xe.dataset.v,S.xp,900);bump(xe.parentNode)}
+  xe.dataset.v=S.xp;
+  if(se.dataset.v!==undefined&&+se.dataset.v!==cs)bump(se.parentNode);
+  se.textContent=cs;se.dataset.v=cs;
   const dx=dayXp();$("goalTxt").textContent="Meta diária "+Math.min(dx,S.goal)+"/"+S.goal+" XP";
   $("goalBar").style.width=Math.min(100,dx/S.goal*100)+"%";
   $("sndBtn").innerHTML=S.snd?IC.spk:IC.mute;$("sndBtn").setAttribute("aria-pressed",S.snd);
@@ -398,7 +459,7 @@ function nextId(tk){const n=trackLessons(tk).find(f=>!S.done[f.id]);return n?n.i
 function renderTrilha(){
   SAY=[];
   const tk=S.track,T=TRACKS[tk],nx=nextId(tk);let k=0;const X=[0,52,72,52,0,-52,-72,-52];
-  let h='<div class="tracks" role="tablist" aria-label="Escolha a trilha">'+ORDER.map((id,i)=>{const n=trackLessons(id).length,d=trackDone(id);return '<button class="tc'+(id===tk?" on":"")+'" role="tab" aria-selected="'+(id===tk)+'" data-tk="'+id+'"><small>Trilha '+(i+1)+'</small><b>'+esc(TRACKS[id].t)+'</b><small>'+d+' de '+n+' lições</small><span class="mb"><i style="width:'+(d/n*100)+'%"></i></span></button>'}).join("")+'</div>';
+  let h=renderDaily()+'<div class="tracks" role="tablist" aria-label="Escolha a trilha">'+ORDER.map((id,i)=>{const n=trackLessons(id).length,d=trackDone(id);return '<button class="tc'+(id===tk?" on":"")+'" role="tab" aria-selected="'+(id===tk)+'" data-tk="'+id+'"><small>Trilha '+(i+1)+'</small><b>'+esc(TRACKS[id].t)+'</b><small>'+d+' de '+n+' lições</small><span class="mb"><i style="width:'+(d/n*100)+'%"></i></span></button>'}).join("")+'</div>';
   h+='<p class="tdesc">'+esc(T.d)+'</p>';
   h+=T.U.map((u,ui)=>{
     const n=u.L.filter((l,li)=>S.done[tk+":"+ui+"-"+li]).length;
@@ -412,7 +473,9 @@ function renderTrilha(){
 }
 $("vTrilha").addEventListener("click",e=>{
   const t=e.target.closest("[data-tk]");
-  if(t){play("tap");S.track=t.dataset.tk;save();renderTrilha();window.scrollTo(0,0);return}
+  if(t){play("tap");const tk=t.dataset.tk,mudou=tk!==S.track;S.track=tk;save();renderTrilha();window.scrollTo(0,0);if(mudou)coach(pick(FR.track[tk]||FR.motiv),"feliz",TRACKS[tk].t);return}
+  const cl=e.target.closest("[data-claim]");if(cl)return claim(cl.dataset.claim,cl);
+  const ch=e.target.closest("#chestB");if(ch)return openChest(ch);
   const b=e.target.closest(".dot");if(!b)return;
   const f=flat.find(x=>x.id===b.dataset.id);
   if(!S.done[f.id]&&f.id!==nextId(f.tk)){play("bad");return toast("Conclua a lição anterior para liberar esta.")}
@@ -439,7 +502,7 @@ function renderGloss(){
   $("vGloss").innerHTML='<h1>Glossário</h1><p>'+GLOSS.length+' termos do mundo Salesforce, explicados em poucas palavras.</p><input class="search" id="gq" type="search" placeholder="Buscar termo" aria-label="Buscar termo"><div id="gl"></div>';
   const draw=q=>{SAY=[];q=(q||"").toLowerCase();const r=GLOSS.filter(g=>(g[0]+" "+g[1]).toLowerCase().includes(q));
     $("gl").innerHTML=r.length?r.map(g=>'<div class="term"><div><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span></div>'+sayBtn(g[0]+". "+g[1],"sm")+'</div>').join(""):'<p class="empty">Nenhum termo encontrado.</p>'};
-  draw("");$("gq").oninput=e=>draw(e.target.value);
+  let gEv=false;draw("");$("gq").oninput=e=>{draw(e.target.value);if(!gEv&&e.target.value.trim().length>=3){gEv=true;ev("gloss")}};
 }
 function renderRef(){
   $("vRef").innerHTML='<h1>Referência</h1><p>Roteiro de estudos, trechos para copiar e limites da plataforma.</p>'+
@@ -477,19 +540,134 @@ function show(v){VIEW=v;hush();document.querySelectorAll(".view").forEach(e=>e.c
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{play("tap");show(b.dataset.v)});
 function all(){header();renderTrilha();renderPraticar();renderGloss();renderRef();renderPerfil()}
 
+/* ---------- animação, frases e missões ---------- */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const lvl=x=>Math.floor(x/100)+1;
+const BOLT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffb300"/></svg>';
+const GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#fff" opacity=".95"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#fff"/><path d="M12 6v15" stroke="#ff6a3d" stroke-width="2.4"/><path d="M12 6C10 2 6 3 7.5 5.5 8.5 7 12 6 12 6zm0 0c2-4 6-3 4.5-.5C15.5 7 12 6 12 6z" fill="#fff"/></svg>';
+function nuvi(m){
+  const eyes=m==="triste"?'<circle cx="50" cy="61" r="4" fill="#0a2540"/><circle cx="72" cy="61" r="4" fill="#0a2540"/><path d="M44 52l10 3M78 52l-10 3" stroke="#0a2540" stroke-width="3" stroke-linecap="round"/>'
+    :m==="uau"?'<circle cx="50" cy="60" r="6" fill="#0a2540"/><circle cx="72" cy="60" r="6" fill="#0a2540"/><circle cx="52" cy="58" r="2" fill="#fff"/><circle cx="74" cy="58" r="2" fill="#fff"/>'
+    :'<path d="M44 61q6-7 12 0M66 61q6-7 12 0" stroke="#0a2540" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  const mouth=m==="triste"?'<path d="M54 76q7-6 14 0" stroke="#0a2540" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    :m==="uau"?'<ellipse cx="61" cy="75" rx="6" ry="7" fill="#0a2540"/><ellipse cx="61" cy="78" rx="3.6" ry="3" fill="#ff8fb1"/>'
+    :'<path d="M52 70q9 10 18 0z" fill="#0a2540"/><path d="M56 73q5 3 10 0" fill="#ff8fb1"/>';
+  return '<svg class="nuvi" viewBox="0 0 120 100" aria-hidden="true"><path d="M27 88h64a23 23 0 0 0 3-45.8A30 30 0 0 0 36 40a22 22 0 0 0-9 48z" fill="#fff" stroke="#0b6bcb" stroke-width="4" stroke-linejoin="round"/><ellipse cx="40" cy="71" rx="6" ry="4" fill="#ffb3c7" opacity=".8"/><ellipse cx="82" cy="71" rx="6" ry="4" fill="#ffb3c7" opacity=".8"/>'+eyes+mouth+'</svg>';
+}
+const FR={
+ok:["Muito bem!","Mandou bem!","Isso aí!","Perfeito!","Excelente!","Arrasou!","Na mosca!","Show de bola!","Você está pegando o jeito!","Que fera!","Acertou em cheio!","Brilhante!"],
+bad:["Quase lá!","Não foi dessa vez!","Opa, por pouco!","Quase!","Vamos ver de novo!"],
+badSub:["Errar faz parte de aprender. Esta questão volta no fim da lição.","Leia a explicação com calma: a questão volta no fim e você vai acertar.","Todo programador erra muito. O segredo é entender o porquê. Ela volta no fim!"],
+start:["Bora! Você consegue.","Foco total: lá vamos nós!","Respira e vai: uma questão de cada vez.","Mais uma lição para a sua coleção!","Hoje você aprende algo novo!","Preparado? Vamos nessa!"],
+back:["Mandou bem! Que tal emendar a próxima?","Cada lição te deixa mais perto da primeira vaga.","Ritmo bom! Continue assim.","Seu cérebro agradece. Mais uma?","Você está voando hoje!","Olha só quanto você já avançou!"],
+motiv:["Todo dev sênior já foi iniciante um dia.","Cinco minutos por dia já fazem diferença.","Errar é o jeito mais rápido de aprender.","Seu eu do futuro vai agradecer por esta lição.","Um pouco por dia vira muito no fim do mês.","Programar é como academia: cresce com repetição.","Dúvida é sinal de que você está aprendendo.","Você está construindo uma carreira, uma lição de cada vez.","Respira, lê com calma e vai: você consegue.","Quem pratica todo dia chega mais longe.","A Salesforce precisa de gente como você.","Hoje é um ótimo dia para aprender algo novo.","Pequenos passos, grandes conquistas.","O código de hoje é a vaga de amanhã."],
+goal:["Você é fera!","Constância é tudo. Parabéns!","Amanhã tem mais. Ou continue agora!"],
+chest:["Você ganhou {n} XP de presente! Volte amanhã para outro baú.","{n} XP extras para você! Amanhã tem mais.","Uau, {n} XP! Que tal usar essa energia numa lição?"],
+tips:["Use System.debug para conferir valores enquanto aprende.","No Trailhead você ganha emblemas gratuitos praticando numa org de verdade.","Estudar 15 minutos por dia rende mais que 2 horas uma vez por semana.","Leia mensagens de erro com calma: elas dizem a linha do problema.","Crie uma Developer Edition gratuita para testar o que aprendeu.","Tente explicar a lição em voz alta: ensinar é a melhor forma de fixar.","Faça um teste de mesa quando um laço confundir você.","Revise lições antigas na aba Praticar para não esquecer.","Nunca coloque SOQL ou DML dentro de um laço.","Use o glossário sempre que aparecer uma palavra nova.","Os simulados mostram quais assuntos você precisa revisar."],
+track:{
+logica:["Lógica é a base de tudo. Bora pensar como programador!","Aqui você aprende a pensar passo a passo. Sem pressa!","Toda linguagem fica fácil depois que a lógica faz sentido."],
+plataforma:["Conhecer a plataforma faz você resolver mais com menos código.","Objetos, segurança e Flow: o mapa da Salesforce!","Um bom dev Salesforce domina o que dá para fazer sem código."],
+apex:["Apex: a linguagem que faz a Salesforce trabalhar por você.","Hora de escrever código de verdade!","Triggers, SOQL e testes: o coração do dev Salesforce."],
+js:["JavaScript está em todo lugar, inclusive no LWC.","Bora dominar a linguagem da web!","Com JavaScript, suas telas ganham vida."],
+lwc:["Hora de criar telas bonitas e rápidas!","LWC é o que os usuários veem. Capricha!","Componentes são como peças de Lego. Vamos montar!"],
+integracao:["Conectar sistemas é uma das habilidades mais valorizadas.","APIs são pontes entre sistemas. Vamos construir!","Integração é nível profissional. Você chegou longe!"],
+devops:["Profissional de verdade versiona o código. Bora!","Ferramentas certas, trabalho mais leve.","Git e CLI: o kit de todo dev moderno."],
+agentforce:["IA é o futuro da Salesforce, e você vai estar pronto.","Vamos ensinar agentes de IA a trabalhar!","Poucos dominam Agentforce. Seja um deles!"]}
+};
+let coachT;
+function coach(txt,mood,title){const c=$("coach");c.innerHTML=nuvi(mood||"feliz")+'<div><b>'+esc(title||"Nuvi")+'</b><span>'+esc(txt)+'</span></div>';c.classList.remove("on");void c.offsetWidth;c.classList.add("on");clearTimeout(coachT);coachT=setTimeout(()=>c.classList.remove("on"),5000)}
+$("coach").onclick=()=>$("coach").classList.remove("on");
+function bump(el){if(!el||RM)return;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+function countUp(el,from,to,ms){if(RM||from===to){el.textContent=to;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/(ms||700));el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function xpPop(n,el){if(!n)return;play("coin");if(RM)return;const r=(el||$("xpN")).getBoundingClientRect();const d=document.createElement("div");d.className="xpf";d.textContent="+"+n+" XP";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top-6)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1350)}
+function confetti(n){
+  if(RM)return;const c=$("fx"),x=c.getContext("2d"),dp=window.devicePixelRatio||1;
+  const W=c.width=innerWidth*dp,H=c.height=innerHeight*dp;
+  const C=["#0b6bcb","#ff6a3d","#ffd54a","#3ccf8e","#4c9dff","#ff8fb1"],P=[];
+  for(let i=0;i<(n||140);i++)P.push({x:W/2+(Math.random()-.5)*W*.25,y:H*.4,vx:(Math.random()-.5)*16*dp,vy:(-Math.random()*16-6)*dp,s:(6+Math.random()*7)*dp,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:pick(C)});
+  const t0=performance.now();
+  const f=t=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45*dp;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(t-t0<2800)requestAnimationFrame(f);else x.clearRect(0,0,W,H)};
+  requestAnimationFrame(f);
+}
+function celebrate(title,sub,mood){
+  $("celebBox").innerHTML=nuvi(mood||"uau")+'<h3>'+esc(title)+'</h3><p>'+esc(sub)+'</p><button class="big" id="celebOk">Continuar</button>';
+  $("celeb").classList.add("on");confetti(180);
+  $("celebOk").onclick=()=>{play("tap");$("celeb").classList.remove("on")};
+  if(S.auto)speak(title+" "+sub);
+}
+const greet=()=>{const h=new Date().getHours();return h<12?"Bom dia!":h<18?"Boa tarde!":"Boa noite!"};
+function openMsg(){
+  if(S.last===yest()&&S.streak>0)return "Sua sequência de "+S.streak+(S.streak>1?" dias":" dia")+" está em jogo! Faça uma lição hoje para não perder.";
+  if(S.last===today())return dayXp()>=S.goal?"Meta de hoje batida! Que tal uma lição bônus?":"Faltam "+(S.goal-dayXp())+" XP para a meta de hoje. Bora?";
+  if(S.best>1&&S.xp>0)return "Sua sequência zerou, mas recomeçar é fácil: uma lição hoje e ela volta!";
+  return pick(FR.motiv);
+}
+/* missões do dia */
+const MP=[
+{id:"l1",g:1,k:"lesson",n:1,t:"Conclua 1 lição"},{id:"l2",g:1,k:"lesson",n:2,t:"Conclua 2 lições"},{id:"l3",g:1,k:"lesson",n:3,t:"Conclua 3 lições"},
+{id:"f5",g:2,k:"first",n:5,t:"Acerte 5 questões de primeira"},{id:"f10",g:2,k:"first",n:10,t:"Acerte 10 questões de primeira"},
+{id:"x20",g:2,k:"xp",n:20,t:"Ganhe 20 XP estudando"},{id:"x50",g:2,k:"xp",n:50,t:"Ganhe 50 XP estudando"},
+{id:"c3",g:2,k:"combo",n:3,t:"Faça um combo de 3 acertos seguidos"},{id:"c5",g:2,k:"combo",n:5,t:"Faça um combo de 5 acertos seguidos"},
+{id:"r1",g:3,k:"review",n:1,t:"Faça uma revisão rápida"},{id:"o3",g:3,k:"listen",n:3,t:"Ouça 3 explicações"},
+{id:"ll2",g:3,k:"ll",n:2,t:"Abra o \"linha por linha\" 2 vezes"},{id:"g1",g:3,k:"gloss",n:1,t:"Pesquise um termo no glossário"},{id:"e1",g:3,k:"exam",n:1,t:"Faça um simulado"}];
+const REWARD=15;
+let pendLv=null;
+function showLevel(){if(pendLv===null||(L&&!L.fin))return;const n=pendLv;pendLv=null;play("level");celebrate("Nível "+n+"!","Você subiu de nível. "+pick(FR.motiv),"uau")}
+function hashStr(t){let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function missions(){
+  const t=today();
+  if(!S.m||S.m.d!==t){
+    let r=hashStr(t);const rnd=()=>{r=(Math.imul(r,1103515245)+12345)>>>0;return r/4294967296};
+    const g=n=>MP.filter(m=>m.g===n&&(m.k!=="review"||Object.keys(S.done).length));
+    const pk=a=>a[Math.floor(rnd()*a.length)].id;
+    S.m={d:t,ids:[pk(g(1)),pk(g(2)),pk(g(3))],p:{},c:{},n:{}};save();
+  }
+  return S.m;
+}
+function ev(k,n){
+  const m=missions();
+  if(k==="combo")m.p.combo=Math.max(m.p.combo||0,n||0);else m.p[k]=(m.p[k]||0)+(n||1);
+  m.ids.forEach(id=>{const d=MP.find(x=>x.id===id);if(d&&!m.c[id]&&!m.n[id]&&(m.p[d.k]||0)>=d.n){m.n[id]=1;setTimeout(()=>{play("badge");coach("Missão cumprida: "+d.t+"! Pegue seu prêmio na aba Trilhas.","uau","Missão do dia")},L&&!L.fin?300:1800)}});
+  save();
+}
+function renderDaily(){
+  const m=missions(),chestOn=S.chest!==today();
+  return '<section class="daily" aria-label="Missões do dia"><div class="dh"><h3>Missões do dia</h3>'+(chestOn?'<button class="chest" id="chestB">'+GIFT+'Baú diário</button>':'')+'</div>'+
+  m.ids.map(id=>{const d=MP.find(x=>x.id===id);if(!d)return"";const v=Math.min(m.p[d.k]||0,d.n),done=v>=d.n;
+    return '<div class="ms"><span>'+esc(d.t)+'<small>'+v+'/'+d.n+'</small></span><div class="side">'+(m.c[id]?'<span class="okm">Feito</span>':done?'<button class="claim" data-claim="'+id+'">Pegar +'+REWARD+' XP</button>':'<span class="rw">+'+REWARD+' XP</span>')+'</div><span class="mb"><i style="width:'+(v/d.n*100)+'%"></i></span></div>'}).join("")+'</section>';
+}
+function claim(id,btn){
+  const m=missions();if(m.c[id])return;m.c[id]=1;
+  xpPop(REWARD,btn);gain(REWARD,true);header();confetti(90);
+  const all3=m.ids.every(i=>m.c[i]);
+  newBadges();renderTrilha();
+  if(all3)setTimeout(()=>{play("level");celebrate("Missões completas!","Você cumpriu todas as missões de hoje. Amanhã tem missões novas!","uau")},700);
+  else coach(pick(["Prêmio no bolso!","Mais XP para a conta!","Missão dada é missão cumprida!"]),"feliz","Missão do dia");
+}
+function openChest(btn){
+  if(S.chest===today())return;S.chest=today();
+  const v=5+Math.floor(Math.random()*11);
+  play("chest");xpPop(v,btn);gain(v,true);header();confetti(70);save();
+  coach(pick(FR.chest).replace("{n}",v),"uau","Baú diário");
+  setTimeout(renderTrilha,300);
+}
+
 /* ---------- motor de lição ---------- */
 let L=null,clockT=null;
 function start(lesson,opt){
   if(!lesson.s.length)return toast("Nada para praticar ainda.");
-  L={lesson,q:lesson.s.slice(),total:lesson.s.length,done:0,xpEach:opt.xp,exam:!!opt.exam,xp:0,first:0,ex:lesson.s.filter(s=>s.y!=="learn").length,missed:new Set(),log:[],t0:Date.now()};
+  L={lesson,q:lesson.s.slice(),total:lesson.s.length,done:0,xpEach:opt.xp,exam:!!opt.exam,xp:0,first:0,combo:0,maxCombo:0,ex:lesson.s.filter(s=>s.y!=="learn").length,missed:new Set(),log:[],t0:Date.now()};
   play("go");
+  $("lxp").innerHTML=L.exam?"":BOLT+"0";
+  if(!L.exam)setTimeout(()=>{if(L&&!L.fin&&L.done===0)coach(pick(FR.start),"feliz",lesson.t)},250);
   $("ls").classList.add("on");document.body.style.overflow="hidden";
   clearInterval(clockT);$("clock").textContent="";
   if(L.exam){const tick=()=>{if(!L)return;const s=Math.floor((Date.now()-L.t0)/1000);$("clock").textContent=pad2(Math.floor(s/60))+":"+pad2(s%60)};tick();clockT=setInterval(tick,1000)}
   step();
 }
-function close(){hush();clearInterval(clockT);$("ls").classList.remove("on");document.body.style.overflow="";L=null;all()}
-$("lsClose").onclick=()=>{if(!L||L.fin)return close();ask("Sair agora?","O progresso desta sessão será perdido.",close,"Sair")};
+function close(){const fim=L&&L.fin;hush();clearInterval(clockT);$("ls").classList.remove("on");document.body.style.overflow="";L=null;all();if(fim)setTimeout(()=>{if(pendLv!==null)showLevel();else coach(pick(FR.back),"feliz")},450)}
+$("lsClose").onclick=()=>{if(!L||L.fin)return close();const f=Math.max(1,L.total-L.done);ask("Já vai embora?",L.exam?"O simulado será perdido.":"Falta"+(f>1?"m só "+f+" passos":" só 1 passo")+" para terminar e garantir seus XP!",close,"Sair mesmo","Continuar estudando")};
 function setFoot(state,html,label,dis){const f=$("lsFoot");f.className="lsFoot"+(state?" "+state:"");$("fb").innerHTML=html||"";const b=$("lsBtn");b.textContent=label;b.disabled=!!dis}
 function lineBox(code,ll){
   if(!ll||!ll.length)return"";
@@ -513,7 +691,7 @@ function step(){
     const txt=s.h+". "+plain(s.p);
     const simple=s.b?'<div class="simple">'+IC.bulb+'<div><b>Em palavras simples</b>'+s.b+'</div></div>':"";
     B.innerHTML='<div class="lhd"><span class="tag">Aprenda</span>'+sayBtn(txt+(s.b?" Em palavras simples: "+plain(s.b):""))+'</div><h2>'+esc(s.h)+'</h2><p class="txt">'+s.p+'</p>'+simple+(s.c?'<pre class="c">'+hl(s.c)+'</pre>'+lineBox(s.c,s.ll):"")+more(s.m);
-    const lb=B.querySelector(".llbtn");if(lb)lb.onclick=()=>{const bx=B.querySelector(".llbox");const on=bx.classList.toggle("on");lb.setAttribute("aria-expanded",on);lb.lastChild.textContent=on?"Esconder explicação das linhas":"Entender linha por linha";play("tap");if(on)bx.scrollIntoView({behavior:"smooth",block:"nearest"})};
+    const lb=B.querySelector(".llbtn");if(lb)lb.onclick=()=>{const bx=B.querySelector(".llbox");const on=bx.classList.toggle("on");lb.setAttribute("aria-expanded",on);lb.lastChild.textContent=on?"Esconder explicação das linhas":"Entender linha por linha";play("tap");if(on){ev("ll");bx.scrollIntoView({behavior:"smooth",block:"nearest"})}};
     setFoot("","","Continuar");
     if(S.auto)speak(txt+(s.b?" "+plain(s.b):""));
     return;
@@ -571,14 +749,19 @@ function check(){
   if(s.y==="mc")$("lsBody").querySelectorAll(".opt").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
   const firstTime=!L.missed.has(s);
   if(firstTime){S.tries++;if(g.ok){S.right++;L.first++}}
-  if(g.ok)L.xp+=firstTime?L.xpEach:Math.ceil(L.xpEach/2);else L.missed.add(s);
+  let got=0,comboTxt="";
+  if(g.ok){got=firstTime?L.xpEach:Math.ceil(L.xpEach/2);if(firstTime){L.combo++;ev("first")}}else{L.missed.add(s);L.combo=0}
+  if(g.ok&&L.combo>=3){got+=2;L.maxCombo=Math.max(L.maxCombo,L.combo);comboTxt='<span class="combo">Combo x'+L.combo+' · +2 XP</span>';ev("combo",L.combo)}
+  L.xp+=got;
   save();
   g.ok?play("ok"):(play("bad"),buzz());
-  const msg=g.ok?["Muito bem!","Mandou bem!","Isso aí!","Perfeito!","Excelente!"][Math.floor(Math.random()*5)]:"Quase lá!";
-  let fb='<div class="fh"><b>'+msg+'</b>'+sayBtn((g.ok?"":"Resposta certa: "+g.right.replace(/\n/g," ")+". ")+s.w,"sm")+'</div><p>'+esc(s.w)+'</p>';
+  const msg=g.ok?pick(FR.ok):pick(FR.bad);
+  let fb='<div class="fh"><div><b>'+msg+'</b>'+comboTxt+'</div>'+sayBtn((g.ok?"":"Resposta certa: "+g.right.replace(/\n/g," ")+". ")+s.w,"sm")+'</div><p>'+esc(s.w)+'</p>';
   if(!g.ok&&s.y!=="order")fb+='<p>Resposta certa: <code>'+esc(g.right)+'</code></p>';
-  if(!g.ok)fb+='<p>Errar faz parte de aprender. Esta questão volta no fim da lição.</p>';
+  if(!g.ok)fb+='<p>'+pick(FR.badSub)+'</p>';
   setFoot(g.ok?"ok":"bad",fb,"Continuar");
+  if(got){xpPop(got,$("lsBtn"));const lx=$("lxp");lx.innerHTML=BOLT+L.xp;bump(lx);if(L.combo>=3)setTimeout(()=>play("combo"),180)}
+  else{const z=$("lsBody").querySelector(".ans,#fc,.opt.wrong");if(z&&!z.classList.contains("opt"))bump(null),z.classList.remove("shake"),void z.offsetWidth,z.classList.add("shake")}
   if(S.auto)speak((g.ok?msg+" ":"Quase lá. ")+s.w);
   L.lastOk=g.ok;
 }
@@ -593,12 +776,15 @@ $("lsBtn").onclick=()=>{
   step();
 };
 function finish(){
-  hush();clearInterval(clockT);L.fin=true;SAY=[];
+  hush();clearInterval(clockT);L.fin=true;SAY=[];clearTimeout(coachT);$("coach").classList.remove("on");
   const isLesson=L.lesson.id!=="pratica"&&L.lesson.id!=="exam";
   const bonus=isLesson?10:0,total=L.xp+bonus;
   const wasDoneBefore=!!S.done[L.lesson.id];
+  const lvAntes=lvl(S.xp),diaAntes=dayXp();
   gain(total);
   if(isLesson)S.done[L.lesson.id]=1;
+  if(isLesson)ev("lesson");if(L.lesson.id==="pratica")ev("review");if(L.exam)ev("exam");ev("xp",total);
+  header();
   let body="",title,acc;
   if(L.exam){
     const right=L.log.filter(x=>x.ok).length;acc=Math.round(right/L.log.length*100);
@@ -607,7 +793,7 @@ function finish(){
     const secs=Math.floor((Date.now()-L.t0)/1000);
     title=acc>=65?"Bom resultado!":"Continue treinando!";
     body='<p class="txt" style="color:var(--mut)">'+esc(L.lesson.t)+' · '+right+' de '+L.log.length+' em '+pad2(Math.floor(secs/60))+':'+pad2(secs%60)+'</p>'+
-    '<div class="stats"><div class="stat"><b>'+acc+'%</b><span>Acertos</span></div><div class="stat"><b>+'+total+' XP</b><span>Ganhos agora</span></div></div>'+
+    '<div class="stats"><div class="stat"><b>'+acc+'%</b><span>Acertos</span></div><div class="stat"><b id="finXp">+0 XP</b><span>Ganhos agora</span></div></div>'+
     '<div class="card bk"><h3>Por assunto</h3>'+Object.keys(by).map(k=>{const p=Math.round(by[k][0]/by[k][1]*100);return '<div><span>'+esc(TRACKS[k].t)+'</span><span class="mb"><i style="width:'+p+'%"></i></span><span>'+by[k][0]+'/'+by[k][1]+'</span></div>'}).join("")+'</div>';
     const wrong=L.log.filter(x=>!x.ok);
     body+=wrong.length?'<div class="rev"><h3 style="margin:0 0 10px">Revise seus erros</h3>'+wrong.map(x=>'<div class="card"><b>'+esc(x.s.q)+'</b>'+(x.s.c?'<pre class="c" style="margin:10px 0 0">'+hl(x.s.c)+'</pre>':"")+(x.given?'<p>Sua resposta: <code>'+esc(x.given)+'</code></p>':"")+(x.s.y!=="order"?'<p>Certa: <code>'+esc(x.right)+'</code></p>':"")+'<p>'+esc(x.s.w)+'</p><p>'+sayBtn((x.s.y!=="order"?"Resposta certa: "+x.right+". ":"")+x.s.w,"sm")+'</p></div>').join("")+'</div>':'<p class="txt">Nenhum erro. Gabaritou!</p>';
@@ -616,13 +802,21 @@ function finish(){
     acc=L.ex?Math.round(L.first/L.ex*100):100;
     title=isLesson?"Lição concluída!":"Revisão concluída!";
     body='<p class="txt" style="color:var(--mut)">'+esc(L.lesson.t)+(wasDoneBefore?" (revisada)":"")+'</p><div class="stats">'+
-    [["+"+total+" XP","Ganhos agora"],[acc+"%","Acertos de primeira"],[curStreak()+" dias","Sequência"],[Math.min(dayXp(),S.goal)+"/"+S.goal,"Meta de hoje"]].map(s=>'<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+'</div>';
+    [["+0 XP","Ganhos agora","finXp"],[acc+"%","Acertos de primeira"],[curStreak()+(curStreak()===1?" dia":" dias"),"Sequência"],[Math.min(dayXp(),S.goal)+"/"+S.goal,"Meta de hoje"]].map(s=>'<div class="stat"><b'+(s[2]?' id="'+s[2]+'"':'')+'>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+'</div>'+
+    (L.maxCombo>=3?'<p class="txt" style="margin:0 0 12px"><span class="combo" style="margin:0">Maior combo: x'+L.maxCombo+'</span></p>':'');
+    if(isLesson){const f=flat.find(x=>x.id===L.lesson.id),nx=f&&nextId(f.tk);const nf=nx&&flat.find(x=>x.id===nx);if(nf)body+='<button class="big next" id="nextL" data-id="'+nf.id+'">Próxima lição: '+esc(nf.l.t)+'</button>'}
   }
   save();
   $("lsProg").style.width="100%";
-  $("lsBody").innerHTML='<div class="fin"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="var(--sf)"/><path d="M38 90h64a18 18 0 0 0 2-35.9A24 24 0 0 0 41 57a17 17 0 0 0-3 33z" fill="var(--pri)"/><path d="M56 72l10 10 20-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="36" r="6" fill="#ff6a3d"/><circle cx="26" cy="44" r="4" fill="#ffd54a"/><circle cx="118" cy="98" r="4" fill="#ffd54a"/></svg><h2>'+title+'</h2>'+body+'</div>';
+  const tip='<div class="tip">'+nuvi("feliz")+'<div><b>Dica da Nuvi</b>'+esc(pick(FR.tips))+'</div></div>';
+  $("lsBody").innerHTML='<div class="fin">'+nuvi(acc>=80?"uau":"feliz")+'<h2>'+title+'</h2>'+body+tip+'</div>';
+  const fx=$("finXp");if(fx){fx.textContent="+0 XP";const t0=performance.now();const f=t=>{const p=RM?1:Math.min(1,(t-t0)/1100);fx.textContent="+"+Math.round(total*(1-Math.pow(1-p,3)))+" XP";if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  const nb2=$("nextL");if(nb2)nb2.onclick=()=>{const f=flat.find(x=>x.id===nb2.dataset.id);if(!f)return;all();start({id:f.id,t:TRACKS[f.tk].t+" · "+f.l.t,s:f.l.s},{xp:10})};
   setFoot("","",isLesson?"Voltar à trilha":"Concluir");
-  play("win");
+  play("win");confetti(L.exam&&acc<65?60:160);if(total)setTimeout(()=>xpPop(total,$("finXp")||$("lsBtn")),350);
+  const subiu=lvl(S.xp)>lvAntes;
+  if(subiu)pendLv=lvl(S.xp);if(pendLv!==null)setTimeout(showLevel,900);
+  if(diaAntes<S.goal&&dayXp()>=S.goal)setTimeout(()=>{play("badge");coach("Meta diária batida! "+pick(FR.goal),"uau","Meta do dia");confetti(100)},subiu?4200:2000);
   const nb=newBadges();
   if(nb.length)setTimeout(()=>{play("badge");toast("Conquista desbloqueada: "+nb.join(", "))},900);
   if(S.auto)speak(title+" Você ganhou "+total+" pontos de experiência.");
@@ -631,11 +825,12 @@ function finish(){
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&L&&!$("lsBtn").disabled&&!e.target.closest(".opt,.tok,.blank,.say,.hint,summary,input")){e.preventDefault();$("lsBtn").click()}});
 if(TTS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 function onb(){$("onb").classList.add("on")}
-const onbDone=tk=>{S.onb=1;S.track=tk;save();$("onb").classList.remove("on");play("go");show("Trilha");renderTrilha()};
+const onbDone=tk=>{S.onb=1;S.track=tk;save();$("onb").classList.remove("on");play("go");show("Trilha");renderTrilha();setTimeout(()=>coach("Oi! Eu sou a Nuvi e vou estudar com você. Comece pela lição laranja e complete as missões do dia!","uau","Nuvi"),500)};
 $("onbNew").onclick=()=>onbDone("logica");
 $("onbOld").onclick=()=>onbDone(S.track==="logica"?"apex":S.track);
 /* botão voltar do Android */
 window.__voltar=()=>{
+  if($("celeb").classList.contains("on")){$("celeb").classList.remove("on");return true}
   if($("modal").classList.contains("on")){$("modal").classList.remove("on");return true}
   if($("onb").classList.contains("on"))return true;
   if(L){$("lsClose").click();return true}
@@ -643,7 +838,7 @@ window.__voltar=()=>{
   return false;
 };
 all();
-if(!S.onb)onb();
+if(!S.onb)onb();else setTimeout(()=>coach(openMsg(),S.last===yest()?"uau":"feliz",greet()),700);
 }
 </script>
 </body>
