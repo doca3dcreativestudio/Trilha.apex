@@ -41,6 +41,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private volatile boolean ttsPronto;
+    private String loginPendente;
+    private boolean paginaPronta;
 
     @Override
     @SuppressWarnings("deprecation")
@@ -115,6 +117,12 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                paginaPronta = true;
+                entregarLogin();
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri uri = req.getUrl();
                 if (HOST.equals(uri.getHost())) {
@@ -143,11 +151,39 @@ public class MainActivity extends Activity {
         Lembrete.agendar(this);
 
         setContentView(raiz);
+        receberLogin(getIntent());
         if (estado != null) {
             web.restoreState(estado);
         } else {
             web.loadUrl(INICIO);
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        receberLogin(intent);
+    }
+
+    /** Recebe o retorno do login social: trilhaapex://login#login=DADOS */
+    private void receberLogin(Intent intent) {
+        if (intent == null || intent.getData() == null) return;
+        Uri uri = intent.getData();
+        if (!"trilhaapex".equals(uri.getScheme()) || !"login".equals(uri.getHost())) return;
+        String frag = uri.getEncodedFragment();
+        if (frag == null || !frag.startsWith("login=")) return;
+        // Só caracteres de base64url passam para o JavaScript.
+        loginPendente = frag.substring(6).replaceAll("[^A-Za-z0-9_\\-]", "");
+        intent.setData(null);
+        entregarLogin();
+    }
+
+    private void entregarLogin() {
+        if (loginPendente == null || !paginaPronta || web == null) return;
+        String dados = loginPendente;
+        loginPendente = null;
+        web.evaluateJavascript("window.__loginRetorno && window.__loginRetorno('" + dados + "')", null);
     }
 
     /** Ponte de voz chamada pelo JavaScript da página. */
@@ -192,6 +228,23 @@ public class MainActivity extends Activity {
                     .putInt("sequencia", sequencia)
                     .putString("ultimoDia", ultimoDia == null ? "" : ultimoDia)
                     .apply();
+        }
+
+        @JavascriptInterface
+        public void setNome(String nome) {
+            Lembrete.prefs(MainActivity.this).edit().putString("nome", nome == null ? "" : nome).apply();
+        }
+
+        @JavascriptInterface
+        public void openUrl(String url) {
+            if (url == null || !url.startsWith("https://")) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignorado) {
+                    // nenhum navegador instalado
+                }
+            });
         }
 
         @JavascriptInterface

@@ -41,6 +41,14 @@ O Java já vai embutido nos executáveis: não é preciso instalar nada.
 
 A leitura em voz alta usa a voz do próprio Android. Se ela não falar, confira em **Configurações → Acessibilidade → Saída de conversão de texto em voz** se há uma voz em português instalada.
 
+## Cadastro, login e termos
+
+Ao abrir o app pela primeira vez, a pessoa cria uma conta (nome e e-mail) e aceita os **Termos de Uso** e a **Política de Privacidade** (LGPD). Depois disso, o app passa a chamá-la pelo nome.
+
+- Textos: `src/main/resources/web/c/termos.js`. Responsável, contato e opções: `src/main/resources/web/c/config.js`.
+- Páginas públicas (GitHub Pages, pasta `docs/`): início, termos e página de login. Gere de novo com `node ferramentas/gerar-paginas.js` depois de mudar os termos.
+- **Login com Google, Facebook e Microsoft:** siga o passo a passo em [`docs/CONFIGURAR-LOGIN.md`](docs/CONFIGURAR-LOGIN.md) e depois ligue `loginSocial: true` no `config.js`.
+
 ## Como funciona
 
 O programa Java (`src/main/java/br/com/trilhaapex/TrilhaApex.java`) sobe um servidor web local, acessível só no próprio computador (`http://127.0.0.1:47123`), entrega as lições guardadas dentro do `.jar` (`src/main/resources/web`) e abre o navegador padrão. Assim, sons e leitura em voz alta funcionam como em qualquer site.

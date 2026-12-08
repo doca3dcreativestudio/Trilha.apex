@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Entrar · Trilha Apex</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1322);--ink:light-dark(#0a2540,#e8eefb);--mut:light-dark(#5a6b85,#93a3c0);--pri:#0b6bcb;--line:light-dark(#d7e1f0,#25344f)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--pri);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;padding:20px}
+.box{background:var(--bg);border-radius:22px;padding:28px 22px;width:min(100%,420px);text-align:center;box-shadow:0 18px 40px rgba(0,20,60,.3)}
+h1{font-size:24px;margin:8px 0 6px}
+p{color:var(--mut);margin:0 0 18px}
+button,a.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:12px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px inherit;cursor:pointer;text-decoration:none;margin-top:10px}
+button.fb{background:#1877F2;border-color:#1877F2;color:#fff}
+a.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button svg{width:24px;height:24px}
+.err{color:#d33a3f;font-weight:600;margin-top:14px}
+.small{font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<main class="box" id="box">
+  <svg width="96" height="80" viewBox="0 0 120 100" aria-hidden="true"><path d="M27 88h64a23 23 0 0 0 3-45.8A30 30 0 0 0 36 40a22 22 0 0 0-9 48z" fill="#fff" stroke="#0b6bcb" stroke-width="4"/><path d="M44 61q6-7 12 0M66 61q6-7 12 0" stroke="#0a2540" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 70q9 10 18 0z" fill="#0a2540"/></svg>
+  <h1>Entrar no Trilha Apex</h1>
+  <p id="msg">Carregando...</p>
+  <div id="acoes"></div>
+  <p class="err" id="err" role="alert"></p>
+  <p class="small">Ao continuar, você concorda com os <a href="termos.html">Termos de Uso e a Política de Privacidade</a>.</p>
+</main>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const prov = q.get("p");
+  const ret = q.get("r") || "";
+  const NOMES = {google: "Google", facebook: "Facebook", microsoft: "Microsoft"};
+  const ICONES = {
+    google: '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M15.1 12.6h-2.2V20h-3v-7.4H8.4v-2.6h1.5V8.4c0-1.9.9-3.2 3.3-3.2h2.1v2.6h-1.3c-1 0-1.1.4-1.1 1v1.2h2.5z" fill="#1877F2"/></svg>',
+    microsoft: '<svg viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.5v9.5H2z"/><path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00A4EF" d="M2 12.5h9.5V22H2z"/><path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z"/></svg>'
+  };
+
+  // Só devolve os dados para o próprio app: no computador (127.0.0.1) ou no Android (trilhaapex://).
+  const retornoValido = /^http:\/\/(127\.0\.0\.1|localhost):\d{2,5}\/(index\.html)?$/.test(ret) || ret === "trilhaapex://login";
+
+  const erro = t => { $("err").textContent = t; };
+  const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+  function voltar(user) {
+    const dados = {n: user.displayName || "", e: user.email || "", f: user.photoURL || "", p: prov, u: user.uid};
+    const destino = ret + "#login=" + b64(JSON.stringify(dados));
+    const nome = (dados.n || "").split(" ")[0];
+    $("msg").textContent = "Pronto" + (nome ? ", " + nome : "") + "! Voltando para o app...";
+    const a = document.createElement("a");
+    a.className = "btn pri";
+    a.href = destino;
+    a.textContent = "Voltar para o app";
+    $("acoes").replaceChildren(a);
+    try { firebase.auth().signOut(); } catch (e) {}
+    location.href = destino;
+  }
+
+  function iniciar() {
+    if (!NOMES[prov] || !retornoValido) {
+      $("msg").textContent = "Abra esta página pelo botão de login dentro do app Trilha Apex.";
+      return;
+    }
+    const cfg = window.FIREBASE_CONFIG || {};
+    if (!cfg.apiKey || typeof firebase === "undefined") {
+      $("msg").textContent = "O login com " + NOMES[prov] + " ainda não foi configurado. Volte ao app e cadastre-se com nome e e-mail.";
+      return;
+    }
+    firebase.initializeApp(cfg);
+    const auth = firebase.auth();
+    auth.languageCode = "pt";
+    let provider;
+    if (prov === "google") provider = new firebase.auth.GoogleAuthProvider();
+    else if (prov === "facebook") { provider = new firebase.auth.FacebookAuthProvider(); provider.addScope("email"); }
+    else { provider = new firebase.auth.OAuthProvider("microsoft.com"); provider.setCustomParameters({prompt: "select_account"}); }
+
+    auth.getRedirectResult().then(r => { if (r && r.user) voltar(r.user); }).catch(e => erro(traduz(e)));
+
+    $("msg").textContent = "Toque no botão abaixo para entrar com sua conta " + NOMES[prov] + ".";
+    const b = document.createElement("button");
+    if (prov === "facebook") b.className = "fb";
+    b.innerHTML = ICONES[prov] + "Continuar com " + NOMES[prov];
+    b.onclick = () => {
+      erro("");
+      auth.signInWithPopup(provider).then(r => voltar(r.user)).catch(e => {
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) {
+          auth.signInWithRedirect(provider);
+        } else {
+          erro(traduz(e));
+        }
+      });
+    };
+    $("acoes").replaceChildren(b);
+  }
+
+  function traduz(e) {
+    const c = e && e.code || "";
+    if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "Login cancelado. Toque no botão para tentar de novo.";
+    if (c === "auth/account-exists-with-different-credential") return "Já existe uma conta com este e-mail usando outro método de login. Tente entrar pelo outro método.";
+    if (c === "auth/unauthorized-domain") return "Este endereço ainda não foi autorizado no Firebase. Veja o passo a passo de configuração.";
+    if (c === "auth/network-request-failed") return "Sem conexão com a internet. Verifique e tente de novo.";
+    return "Não foi possível entrar (" + (c || "erro desconhecido") + ").";
+  }
+
+  iniciar();
+}
+</script>
+</body>
+</html>

@@ -87,10 +87,11 @@ public class Lembrete extends BroadcastReceiver {
         if (dia(0).equals(ultimo)) return; // já estudou hoje
 
         int sequencia = p.getInt("sequencia", 0);
+        String nome = p.getString("nome", "");
         String titulo;
         String texto;
         if (sequencia > 0 && dia(-1).equals(ultimo)) {
-            titulo = "Sua sequência de " + sequencia + (sequencia > 1 ? " dias" : " dia") + " está em jogo!";
+            titulo = (nome.isEmpty() ? "Sua" : nome + ", sua") + " sequência de " + sequencia + (sequencia > 1 ? " dias" : " dia") + " está em jogo!";
             texto = "Faça uma lição rapidinha para não perder. A Nuvi está esperando você.";
         } else {
             String[] frases = {
@@ -99,7 +100,7 @@ public class Lembrete extends BroadcastReceiver {
                     "Todo dev sênior já foi iniciante. Bora para a próxima lição?",
                     "Missões do dia e baú de XP esperando por você!"
             };
-            titulo = "Hora de estudar!";
+            titulo = nome.isEmpty() ? "Hora de estudar!" : "Hora de estudar, " + nome + "!";
             texto = frases[new Random().nextInt(frases.length)];
         }
 
