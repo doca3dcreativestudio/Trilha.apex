@@ -355,14 +355,16 @@ bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
 
 /* ---------- voz ---------- */
-const TTS="speechSynthesis" in window;
+const NATIVE=!!window.AndroidTTS;
+const TTS=NATIVE||("speechSynthesis" in window);
 let SAY=[];
 function sayBtn(text,cls){if(!TTS)return"";SAY.push(text);return '<button class="say '+(cls||"")+'" data-say="'+(SAY.length-1)+'" aria-label="Ouvir explicação">'+IC.spk+'Ouvir</button>'}
 function speak(t){
   if(!TTS)return;
+  if(NATIVE){try{AndroidTTS.speak(String(t),S.rate||1)}catch(e){}return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;u.rate=S.rate||1;speechSynthesis.speak(u)}catch(e){}
 }
-const hush=()=>{if(TTS)try{speechSynthesis.cancel()}catch(e){}};
+const hush=()=>{if(NATIVE){try{AndroidTTS.stop()}catch(e){}return}if(TTS)try{speechSynthesis.cancel()}catch(e){}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(SAY[+b.dataset.say])}},true);
 
 /* ---------- conquistas ---------- */
@@ -632,6 +634,14 @@ function onb(){$("onb").classList.add("on")}
 const onbDone=tk=>{S.onb=1;S.track=tk;save();$("onb").classList.remove("on");play("go");show("Trilha");renderTrilha()};
 $("onbNew").onclick=()=>onbDone("logica");
 $("onbOld").onclick=()=>onbDone(S.track==="logica"?"apex":S.track);
+/* botão voltar do Android */
+window.__voltar=()=>{
+  if($("modal").classList.contains("on")){$("modal").classList.remove("on");return true}
+  if($("onb").classList.contains("on"))return true;
+  if(L){$("lsClose").click();return true}
+  if(VIEW!=="Trilha"){show("Trilha");return true}
+  return false;
+};
 all();
 if(!S.onb)onb();
 }

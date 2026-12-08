@@ -24,6 +24,7 @@ Lições curtas com explicações em palavras simples, código explicado linha p
    - **Windows:** `TrilhaApex-x.y.z.exe` (instalador) ou `TrilhaApex-Windows-portatil.zip` (descompacte e abra `TrilhaApex.exe`)
    - **macOS:** `TrilhaApex-x.y.z.dmg` ou `TrilhaApex-macOS.zip`
    - **Linux:** `trilhaapex_x.y.z_amd64.deb` ou `TrilhaApex-Linux.tar.gz`
+   - **Android:** `TrilhaApex-x.y.z.apk`
 3. Abra o app. Uma pequena janela aparece e o Trilha Apex abre no seu navegador.
 
 O Java já vai embutido nos executáveis: não é preciso instalar nada.
@@ -32,11 +33,28 @@ O Java já vai embutido nos executáveis: não é preciso instalar nada.
 > No Windows, clique em **Mais informações → Executar assim mesmo**.
 > No macOS, clique com o botão direito no app → **Abrir** → **Abrir**.
 
+### Instalar no Android
+
+1. Baixe o `.apk` no celular.
+2. Toque no arquivo. Se o Android pedir, permita **instalar apps desta fonte** (o navegador ou o gerenciador de arquivos).
+3. Abra o **Trilha Apex**. As lições ficam dentro do app e funcionam sem internet.
+
+A leitura em voz alta usa a voz do próprio Android. Se ela não falar, confira em **Configurações → Acessibilidade → Saída de conversão de texto em voz** se há uma voz em português instalada.
+
 ## Como funciona
 
 O programa Java (`src/main/java/br/com/trilhaapex/TrilhaApex.java`) sobe um servidor web local, acessível só no próprio computador (`http://127.0.0.1:47123`), entrega as lições guardadas dentro do `.jar` (`src/main/resources/web`) e abre o navegador padrão. Assim, sons e leitura em voz alta funcionam como em qualquer site.
 
 O progresso fica salvo no navegador. Use sempre o mesmo navegador para não perdê-lo.
+
+**Android** (`android/`): uma `Activity` em Java abre as mesmas lições numa WebView, direto de dentro do APK. A voz usa o `TextToSpeech` do Android, e o botão voltar fecha a lição ou a janela aberta antes de sair do app.
+
+### Chave de assinatura do APK
+
+O APK é assinado com a chave em `android/keystore/trilha.keystore`, que fica no repositório para que cada nova versão instale por cima da anterior. Ela é pública, então serve para uso pessoal, não para a Play Store.
+Para usar uma chave sua, crie estes *secrets* em **Settings → Secrets and variables → Actions**:
+`ANDROID_KEYSTORE_BASE64` (o arquivo .keystore em base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`.
+Ao trocar de chave, desinstale a versão antiga antes de instalar a nova.
 
 ## Rodar a partir do código
 
@@ -48,6 +66,8 @@ java -jar target/trilha-apex.jar
 ```
 
 Opções: `--nao-abrir` (não abre o navegador) e `--sem-janela` (sem a janela de controle).
+
+Para o Android, com o Android SDK instalado: `gradle -p android assembleRelease` (Gradle 8.11 ou mais novo).
 
 ## Gerar uma nova versão
 

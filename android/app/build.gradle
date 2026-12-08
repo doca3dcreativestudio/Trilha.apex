@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+def versaoApp = (project.findProperty('versaoApp') ?: '1.0.0').toString()
+def codigoVersao = Integer.parseInt((project.findProperty('codigoVersao') ?: '1').toString())
+
+android {
+    namespace 'br.com.trilhaapex'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'br.com.trilhaapex'
+        minSdk 24
+        targetSdk 35
+        versionCode codigoVersao
+        versionName versaoApp
+    }
+
+    signingConfigs {
+        trilha {
+            // Use os secrets ANDROID_KEYSTORE_* no GitHub para assinar com a sua própria chave.
+            def chave = System.getenv('ANDROID_KEYSTORE_FILE')
+            storeFile file(chave ?: '../keystore/trilha.keystore')
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD') ?: 'trilhaapex'
+            keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: 'trilha'
+            keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: 'trilhaapex'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.trilha
+        }
+        debug {
+            signingConfig signingConfigs.trilha
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            // As mesmas lições da versão para computador.
+            assets.srcDirs = ['../../src/main/resources/web']
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
