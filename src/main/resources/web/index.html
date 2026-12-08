@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trilha Apex</title>
 <meta name="claude:search" content="App para aprender a programar na Salesforce, em português, com trilhas de Lógica de programação para iniciantes, Plataforma, Apex, JavaScript, LWC, Integrações, Ferramentas e Agentforce. O aluno é acompanhado pela mascote Nuvi, com frases de incentivo, missões do dia, baú diário, combos e confete; faz lições curtas com explicações em palavras simples, código explicado linha por linha que podem ser ouvidas em voz alta, exercícios de múltipla escolha, completar código e ordenar linhas, com sons, XP, sequência de dias, simulados de certificação, glossário e conquistas. Visual de app de celular em azul com detalhes em coral, no estilo de apps como Mimo ou Duolingo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(fonts/lexend-400.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:500;font-display:swap;src:url(fonts/lexend-500.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(fonts/lexend-600.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700 800;font-display:swap;src:url(fonts/lexend-700.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(fonts/jetbrains-mono-600.woff2) format("woff2")}
+</style>
 <style>
 /* VOICE: tutor de bolso amigável e encorajador
    IDEA: caderno de exercícios de programação Salesforce em forma de app, com trilhas
@@ -296,6 +302,29 @@ details.more p{margin:0 0 10px}
 .tip b{color:var(--pri);display:block;font-size:13px}
 .next{margin:6px 0 10px}
 .prog i{background:linear-gradient(90deg,var(--ok),#7be0b0)}
+.lines{display:flex;flex-direction:column;gap:8px}
+.bl{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--code);color:#dbe6ff;font-family:"JetBrains Mono",monospace;font-size:14px;white-space:pre;overflow-x:auto}
+.bl i{font-style:normal;color:#7d8bad;flex:none;width:1.6em;text-align:right}
+.bl.sel{border-color:#ffb300;box-shadow:0 3px 0 #ffb300}
+.bl.right{border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.bl.wrong{border-color:var(--bad);box-shadow:0 3px 0 var(--bad)}
+.bl.off{opacity:.35;pointer-events:none}
+.tin{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font:600 17px "JetBrains Mono",monospace;margin-top:4px}
+.tin.right{border-color:var(--ok);background:var(--ok-bg)}.tin.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.tabs button{position:relative}
+.tabs .cnt{position:absolute;top:6px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.lab select,.lab textarea{width:100%;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.lab select{min-height:46px;padding:0 10px;margin-bottom:10px}
+.lab textarea{min-height:190px;padding:12px;font:14px/1.6 "JetBrains Mono",monospace;background:var(--code);color:#dbe6ff;border-color:var(--code);resize:vertical;tab-size:2}
+.lab .row{display:flex;gap:10px;margin:10px 0}
+.lab .out{background:#081120;color:#a6e3a1;border-radius:12px;padding:12px;min-height:56px;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;margin:0}
+.lab .out.err{color:#ff8fb1}
+.lab .ldesc{margin:0 0 10px;font-size:15px}
+.lab .done{color:var(--ok);font-weight:700;font-size:13px}
+.bk2 textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:12px/1.4 "JetBrains Mono",monospace;margin:8px 0;word-break:break-all}
+.bk2 .row{display:flex;gap:10px;flex-wrap:wrap}.bk2 .row .big{flex:1;min-width:140px;font-size:15px;min-height:46px}
+.rem{display:flex;align-items:center;gap:12px;margin-top:10px}
+.rem input{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:17px}
 .dot{transition:transform .15s}.node.done .dot:hover,.node.cur .dot:hover{transform:scale(1.06)}
 </style>
 <div class="ls" id="ls" role="dialog" aria-modal="true" aria-label="Lição">
@@ -320,11 +349,14 @@ details.more p{margin:0 0 10px}
 <script src="c/apex.js"></script>
 <script src="c/apex2.js"></script>
 <script src="c/apex3.js"></script>
+<script src="c/desafios.js"></script>
 <script src="c/js.js"></script>
 <script src="c/lwc.js"></script>
 <script src="c/integracao.js"></script>
 <script src="c/devops.js"></script>
 <script src="c/agentforce.js"></script>
+<script src="c/simples.js"></script>
+<script src="c/banco.js"></script>
 <script src="c/extras.js"></script>
 <script>
 {
@@ -343,10 +375,10 @@ let S=Object.assign({},BASE);
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 for(const k of Object.keys(S.done)){if(/^\d+-\d+$/.test(k)){S.done["apex:"+k]=1;delete S.done[k]}}
 if(!S.track||!TRACKS[S.track])S.track=Object.keys(S.done).some(k=>k.startsWith("apex:"))?"apex":"logica";
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};save();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.AndroidApp)try{AndroidApp.setStatus(S.streak|0,S.last||"")}catch(e){}};save();
 
 const flat=[];
-ORDER.forEach(tk=>TRACKS[tk].U.forEach((u,ui)=>u.L.forEach((l,li)=>{const id=tk+":"+ui+"-"+li;l.s.forEach(s=>{s._tk=tk});flat.push({tk,ui,li,id,l})})));
+ORDER.forEach(tk=>TRACKS[tk].U.forEach((u,ui)=>u.L.forEach((l,li)=>{const id=tk+":"+ui+"-"+li;l.s.forEach((s,si)=>{s._tk=tk;if(s.y!=="learn")s._id=id+"-"+si});flat.push({tk,ui,li,id,l})})));
 const curStreak=()=>(S.last===today()||S.last===yest())?S.streak:0;
 const dayXp=()=>S.day===today()?S.dayXp:0;
 function gain(x,bonus){
@@ -485,16 +517,57 @@ $("vTrilha").addEventListener("click",e=>{
 /* ---------- praticar ---------- */
 const exPool=f=>{const p=[];flat.forEach(x=>{if(f(x))x.l.s.forEach(s=>{if(s.y!=="learn")p.push(s)})});return p};
 function renderPraticar(){
-  const rev=exPool(x=>S.done[x.id]);
-  const pd=exPool(x=>PD.includes(x.tk)),all=exPool(()=>true);
-  $("vPraticar").innerHTML='<h1>Praticar</h1><p>Revise o que já aprendeu ou teste-se com um simulado.</p>'+
-  '<div class="card"><h3>Revisão rápida</h3><p>'+(rev.length?"8 exercícios sorteados das lições que você já concluiu. Cada acerto vale 5 XP.":"Conclua uma lição para liberar a revisão.")+'</p><button class="big" id="goRev"'+(rev.length?"":" disabled")+'>Começar revisão</button></div>'+
+  const rev=exPool(x=>S.done[x.id]),due=dueList();
+  const B2=(window.BANK||[]);
+  const pd=exPool(x=>PD.includes(x.tk)).concat(B2.filter(b=>PD.includes(b._tk))),all=exPool(()=>true).concat(B2);
+  $("vPraticar").innerHTML='<h1>Praticar</h1><p>Revise no tempo certo, teste-se em simulados e escreva código no laboratório.</p>'+
+  '<div class="card"><h3>Revisão inteligente</h3><p>'+(due.length?'<b style="color:var(--acc)">'+due.length+(due.length>1?" questões esperando":" questão esperando")+' revisão hoje.</b> ':'')+(rev.length||due.length?"O app traz de volta o que você errou e repassa o que acertou em intervalos cada vez maiores (1, 3, 7, 16 dias), o jeito mais eficiente de não esquecer. Cada acerto vale 5 XP.":"Conclua uma lição para liberar a revisão.")+'</p><button class="big" id="goRev"'+(rev.length||due.length?"":" disabled")+'>'+(due.length?"Revisar agora":"Começar revisão")+'</button></div>'+
   '<div class="card"><h3>Simulado Platform Developer</h3><p>20 questões de Plataforma, Apex, JavaScript e LWC, cronometradas e sem correção na hora, como numa prova. No fim você vê o resultado por assunto e a explicação de cada erro. Vale 2 XP por acerto.</p><button class="big" id="goPd">Começar simulado</button></div>'+
   '<div class="card"><h3>Simulado geral</h3><p>20 questões de todas as trilhas, incluindo integrações, ferramentas e Agentforce.</p><button class="big ghost" id="goAll">Começar simulado geral</button></div>'+
-  '<div class="stats"><div class="stat"><b>'+S.bestExam+'%</b><span>Melhor simulado</span></div><div class="stat"><b>'+S.exams+'</b><span>Simulados feitos</span></div></div>';
-  $("goRev").onclick=()=>start({id:"pratica",t:"Revisão rápida",s:shuf(rev).slice(0,8)},{xp:5});
+  '<div class="stats"><div class="stat"><b>'+S.bestExam+'%</b><span>Melhor simulado</span></div><div class="stat"><b>'+S.exams+'</b><span>Simulados feitos</span></div></div>'+
+  '<div class="card lab" id="lab"></div>';
+  $("goRev").onclick=()=>{const d=due.slice(0,10),ids=new Set(d);const extra=shuf(rev.filter(x=>!ids.has(x))).slice(0,Math.max(0,8-d.length));start({id:"pratica",t:"Revisão inteligente",s:d.concat(extra)},{xp:5})};
+  renderLab();
   $("goPd").onclick=()=>start({id:"exam",t:"Simulado Platform Developer",s:shuf(pd).slice(0,20)},{xp:2,exam:true});
   $("goAll").onclick=()=>start({id:"exam",t:"Simulado geral",s:shuf(all).slice(0,20)},{xp:2,exam:true});
+}
+
+/* ---------- laboratório de JavaScript ---------- */
+let labI=0,labW=null;
+function renderLab(){
+  const LB=window.LAB||[];if(!LB.length||!$("lab"))return;S.lab=S.lab||{};
+  const c=LB[labI];
+  $("lab").innerHTML='<h3>Laboratório de JavaScript</h3><p>Escreva código de verdade e rode aqui mesmo. Cada desafio resolvido vale 10 XP.</p>'+
+  '<select id="labSel" aria-label="Escolha o desafio">'+LB.map((x,i)=>'<option value="'+i+'"'+(i===labI?" selected":"")+'>'+(S.lab[i]?"✓ ":"")+esc(x.t)+'</option>').join("")+'</select>'+
+  '<p class="ldesc">'+esc(c.d)+(S.lab[labI]?' <span class="done">Resolvido</span>':'')+'</p>'+
+  '<textarea id="labCode" spellcheck="false" autocapitalize="off" aria-label="Código">'+esc(c.start)+'</textarea>'+
+  '<div class="row"><button class="big" id="labRun">Rodar código</button><button class="big ghost" id="labReset" style="flex:0 0 auto;width:auto;padding:0 16px">Recomeçar</button></div>'+
+  '<pre class="out" id="labOut" aria-live="polite">A saída do console.log aparece aqui.</pre>';
+  $("labSel").onchange=e=>{labI=+e.target.value;play("tap");renderLab()};
+  $("labReset").onclick=()=>{$("labCode").value=c.start;play("tap")};
+  $("labCode").onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target,a=t.selectionStart;t.value=t.value.slice(0,a)+"  "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=a+2}};
+  $("labRun").onclick=()=>runLab(c,labI);
+}
+function runLab(c,i){
+  const out=$("labOut"),code=$("labCode").value;out.className="out";out.textContent="Rodando...";play("tap");
+  const src="onmessage=e=>{const o=[];const f=v=>typeof v==='string'?v:(()=>{try{return JSON.stringify(v)}catch(_){return String(v)}})();const c={log:(...a)=>o.push(a.map(f).join(' ')),info:(...a)=>o.push(a.map(f).join(' ')),warn:(...a)=>o.push(a.map(f).join(' ')),error:(...a)=>o.push('Erro: '+a.map(f).join(' '))};try{(new Function('console',e.data))(c);postMessage({o})}catch(err){postMessage({o,err:(err&&err.name?err.name+': ':'')+(err&&err.message||String(err))})}}";
+  let w,tm;
+  const fim=(txt,err)=>{clearTimeout(tm);try{w&&w.terminate()}catch(e){}out.textContent=txt;if(err)out.classList.add("err")};
+  try{if(labW)labW.terminate();w=labW=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})))}catch(e){return fim("O laboratório não funciona nesta visualização. Use o app instalado no computador ou no Android.",true)}
+  tm=setTimeout(()=>fim("Seu código demorou demais. Será que tem um laço infinito?",true),3000);
+  w.onerror=e=>{e.preventDefault&&e.preventDefault();fim("O laboratório não funciona nesta visualização. Use o app instalado no computador ou no Android.",true)};
+  w.onmessage=e=>{
+    const r=e.data,txt=r.o.join("\n");
+    if(r.err){fim((txt?txt+"\n":"")+"Erro: "+r.err,true);play("bad");return}
+    fim(txt||"(nada foi mostrado: use console.log)");
+    if(c.expect==null)return;
+    if(txt.trim()===c.expect.trim()){
+      play("ok");
+      if(!S.lab[i]){S.lab[i]=1;gain(10);save();header();xpPop(10,$("labRun"));confetti(90);coach("Desafio resolvido! "+pick(FR.ok),"uau","Laboratório");const op=$("labSel").options[i];if(op)op.textContent="✓ "+c.t;const ld=document.querySelector("#lab .ldesc");if(ld&&!ld.querySelector(".done"))ld.insertAdjacentHTML("beforeend",' <span class="done">Resolvido</span>')}
+      else coach("Resolvido de novo! "+pick(FR.ok),"feliz","Laboratório");
+    }else{play("bad");out.textContent+="\n\nQuase! O esperado era:\n"+c.expect;out.classList.add("err")}
+  };
+  w.postMessage(code);
 }
 
 /* ---------- glossário e referência ---------- */
@@ -521,24 +594,40 @@ function renderPerfil(){
   const sw=(id,t,d,on)=>'<div class="sw"><div>'+t+'<small>'+d+'</small></div><button class="tg" role="switch" aria-checked="'+on+'" id="'+id+'" aria-label="'+t+'"></button></div>';
   $("vPerfil").innerHTML='<h1>Seu progresso</h1><p>Um pouco todo dia vale mais que muito de vez em quando.</p>'+
   '<div class="card"><h3>Nível '+lv+'</h3><p style="margin:0">'+(S.xp%100)+' de 100 XP para o nível '+(lv+1)+'</p><div class="lvl"><i style="width:'+(S.xp%100)+'%"></i></div></div><div class="stats">'+
-  [[S.xp,"XP total"],[curStreak()+" dias","Sequência atual"],[S.best+" dias","Melhor sequência"],[n+"/"+flat.length,"Lições concluídas"],[acc+"%","Acertos de primeira"],[S.bestExam+"%","Melhor simulado"]].map(s=>'<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+
+  [[S.xp,"XP total"],[curStreak()+(curStreak()===1?" dia":" dias"),"Sequência atual"],[S.best+(S.best===1?" dia":" dias"),"Melhor sequência"],[n+"/"+flat.length,"Lições concluídas"],[acc+"%","Acertos de primeira"],[S.bestExam+"%","Melhor simulado"]].map(s=>'<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+
   '</div><div class="card"><h3>Conquistas</h3><p>'+Object.keys(S.badges).length+' de '+BADGES.length+' desbloqueadas</p><div class="badges">'+BADGES.map(b=>{const g=!!S.badges[b[0]];return '<div class="bd'+(g?" got":"")+'">'+badgeSvg(g)+esc(b[1])+'</div>'}).join("")+'</div></div>'+
   '<div class="card"><h3>Sons e voz</h3>'+sw("tSnd","Efeitos sonoros","Sons de acerto, erro e conclusão",S.snd)+(TTS?sw("tAuto","Ler explicações automaticamente","Cada explicação é lida em voz alta ao abrir",S.auto)+'<div class="sw"><div>Velocidade da voz</div></div><div class="seg" style="margin-bottom:6px">'+[[.85,"Devagar"],[1,"Normal"],[1.2,"Rápida"]].map(r=>'<button data-r="'+r[0]+'" class="'+(S.rate===r[0]?"on":"")+'">'+r[1]+'</button>').join("")+'</div>':'<p style="margin:8px 0 0">A leitura em voz alta não está disponível neste navegador.</p>')+'</div>'+
   '<div class="card"><h3>Meta diária</h3><p>Quanto XP você quer ganhar por dia?</p><div class="seg">'+[10,20,30,50].map(g=>'<button data-g="'+g+'" class="'+(S.goal===g?"on":"")+'">'+g+'</button>').join("")+'</div></div>'+
+  '<div class="card"><h3>Lembrete diário</h3>'+(window.AndroidApp?'<p>Receba um aviso no celular para não perder a sequência. O aviso não aparece nos dias em que você já estudou.</p>'+sw("tRem","Lembrar todos os dias","No horário escolhido abaixo",!!S.rem)+'<div class="rem"><label for="remH">Horário</label><input type="time" id="remH" value="'+esc(S.remH||"19:00")+'"></div>':'<p style="margin:0">Os lembretes por notificação funcionam no app Android. Aqui, mantenha a sequência abrindo o app todo dia.</p>')+'</div>'+
+  '<div class="card bk2"><h3>Backup do progresso</h3><p>Seu progresso fica salvo só neste aparelho. Gere um código de backup e guarde num lugar seguro (e-mail, notas, WhatsApp). Com ele, você restaura tudo aqui ou em outro aparelho.</p><div class="row"><button class="big" id="bkGen">Gerar código</button>'+(window.AndroidApp?'<button class="big ghost" id="bkShare">Compartilhar</button>':'')+'</div><textarea id="bkTxt" aria-label="Código de backup" placeholder="O código aparece aqui. Para restaurar, cole um código e toque em Restaurar."></textarea><div class="row"><button class="big ghost" id="bkCopy">Copiar</button><button class="big ghost" id="bkLoad">Restaurar</button></div></div>'+
   '<button class="big ghost" id="howB" style="margin-bottom:14px">Como usar o app</button><button class="danger" id="reset">Apagar progresso</button>';
   const V=$("vPerfil");
   V.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();play("sel");renderPerfil();header()});
   V.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rate=+b.dataset.r;save();renderPerfil();speak("Esta é a velocidade da voz.")});
   $("howB").onclick=()=>{play("tap");onb()};
+  const bkCode=()=>{try{return "TRILHA1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){return""}};
+  $("bkGen").onclick=()=>{$("bkTxt").value=bkCode();$("bkTxt").select();play("sel");toast("Código gerado. Copie e guarde.")};
+  if($("bkShare"))$("bkShare").onclick=()=>{try{AndroidApp.share(bkCode())}catch(e){toast("Não foi possível compartilhar.")}};
+  $("bkCopy").onclick=()=>{const t=$("bkTxt");if(!t.value)t.value=bkCode();t.select();const ok=()=>{play("sel");toast("Código copiado!")};try{navigator.clipboard.writeText(t.value).then(ok,()=>{try{document.execCommand("copy");ok()}catch(e){toast("Selecione o texto e copie manualmente.")}})}catch(e){try{document.execCommand("copy");ok()}catch(e2){toast("Selecione o texto e copie manualmente.")}}};
+  $("bkLoad").onclick=()=>{
+    const v=$("bkTxt").value.trim();let d=null;
+    try{if(!v.startsWith("TRILHA1:"))throw 0;d=JSON.parse(decodeURIComponent(escape(atob(v.slice(8)))));if(typeof d!=="object"||!d||typeof d.xp!=="number"||typeof d.done!=="object")throw 0}catch(e){play("bad");return toast("Código inválido. Confira se copiou o código inteiro.")}
+    ask("Restaurar este backup?","O progresso atual deste aparelho será substituído pelo do backup ("+d.xp+" XP, "+Object.keys(d.done).length+" lições).",()=>{S=Object.assign({},BASE,d);save();all();play("win");confetti(120);toast("Progresso restaurado!")},"Restaurar");
+  };
+  if($("tRem")){
+    const aplica=()=>{const [h,m]=(S.remH||"19:00").split(":").map(Number);try{AndroidApp.setReminder(!!S.rem,h|0,m|0)}catch(e){}};
+    $("tRem").onclick=()=>{S.rem=!S.rem;save();aplica();renderPerfil();play("sel");toast(S.rem?"Lembrete ligado para as "+(S.remH||"19:00"):"Lembrete desligado")};
+    $("remH").onchange=e=>{S.remH=e.target.value||"19:00";save();aplica();toast("Lembrete às "+S.remH)};
+  }
   $("tSnd").onclick=()=>{S.snd=!S.snd;save();header();renderPerfil();play("sel")};
   if($("tAuto"))$("tAuto").onclick=()=>{S.auto=!S.auto;save();renderPerfil();play("sel");if(S.auto)speak("Leitura automática ligada.")};
-  $("reset").onclick=()=>ask("Apagar progresso?","XP, sequência, conquistas e lições concluídas voltam ao zero. Não dá para desfazer.",()=>{const keep={goal:S.goal,snd:S.snd,auto:S.auto,rate:S.rate,track:S.track};S=Object.assign({},BASE,keep,{done:{},badges:{}});save();all();toast("Progresso apagado")},"Apagar");
+  $("reset").onclick=()=>ask("Apagar progresso?","XP, sequência, conquistas e lições concluídas voltam ao zero. Não dá para desfazer.",()=>{const keep={goal:S.goal,snd:S.snd,auto:S.auto,rate:S.rate,track:S.track,rem:S.rem,remH:S.remH,onb:1};S=Object.assign({},BASE,keep,{done:{},badges:{}});save();all();toast("Progresso apagado")},"Apagar");
 }
 
 let VIEW="Trilha";
 function show(v){VIEW=v;hush();document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v"+v));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(v==="Gloss")renderGloss();window.scrollTo(0,0)}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{play("tap");show(b.dataset.v)});
-function all(){header();renderTrilha();renderPraticar();renderGloss();renderRef();renderPerfil()}
+function all(){header();renderTrilha();renderPraticar();renderGloss();renderRef();renderPerfil();tabCount()}
 
 /* ---------- animação, frases e missões ---------- */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -653,6 +742,14 @@ function openChest(btn){
   setTimeout(renderTrilha,300);
 }
 
+/* ---------- revisão espaçada (Leitner) ---------- */
+const INT=[0,1,3,7,16,35];
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dkey(d)};
+const STEP={};flat.forEach(f=>f.l.s.forEach(x=>{if(x._id)STEP[x._id]=x}));(window.BANK||[]).forEach(x=>STEP[x._id]=x);
+function srsMark(st,ok){if(!st||!st._id)return;S.srs=S.srs||{};const e=S.srs[st._id]||[0,""];const b=ok?Math.min(e[0]+1,INT.length-1):0;S.srs[st._id]=[b,ok?addDays(INT[b]):today()]}
+function dueList(){const t=today(),r=[];for(const id in (S.srs||{})){const e=S.srs[id];if(e[1]<=t&&STEP[id])r.push([e[0],e[1],STEP[id]])}r.sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:1));return r.map(x=>x[2])}
+function tabCount(){const n=dueList().length,b=document.querySelector('.tabs button[data-v="Praticar"]');if(!b)return;let c=b.querySelector(".cnt");if(!n){if(c)c.remove();return}if(!c){c=document.createElement("span");c.className="cnt";b.appendChild(c)}c.textContent=n>99?"99+":n;c.setAttribute("aria-label",n+" questões para revisar")}
+
 /* ---------- motor de lição ---------- */
 let L=null,clockT=null;
 function start(lesson,opt){
@@ -666,7 +763,7 @@ function start(lesson,opt){
   if(L.exam){const tick=()=>{if(!L)return;const s=Math.floor((Date.now()-L.t0)/1000);$("clock").textContent=pad2(Math.floor(s/60))+":"+pad2(s%60)};tick();clockT=setInterval(tick,1000)}
   step();
 }
-function close(){const fim=L&&L.fin;hush();clearInterval(clockT);$("ls").classList.remove("on");document.body.style.overflow="";L=null;all();if(fim)setTimeout(()=>{if(pendLv!==null)showLevel();else coach(pick(FR.back),"feliz")},450)}
+function close(){const fim=L&&L.fin;setTimeout(tabCount,0);if(!fim){clearTimeout(coachT);$("coach").classList.remove("on")}hush();clearInterval(clockT);$("ls").classList.remove("on");document.body.style.overflow="";L=null;all();if(fim)setTimeout(()=>{if(pendLv!==null)showLevel();else coach(pick(FR.back),"feliz")},450)}
 $("lsClose").onclick=()=>{if(!L||L.fin)return close();const f=Math.max(1,L.total-L.done);ask("Já vai embora?",L.exam?"O simulado será perdido.":"Falta"+(f>1?"m só "+f+" passos":" só 1 passo")+" para terminar e garantir seus XP!",close,"Sair mesmo","Continuar estudando")};
 function setFoot(state,html,label,dis){const f=$("lsFoot");f.className="lsFoot"+(state?" "+state:"");$("fb").innerHTML=html||"";const b=$("lsBtn");b.textContent=label;b.disabled=!!dis}
 function lineBox(code,ll){
@@ -696,8 +793,8 @@ function step(){
     if(S.auto)speak(txt+(s.b?" "+plain(s.b):""));
     return;
   }
-  const lbl={mc:"Escolha",fill:"Complete",order:"Organize"}[s.y];
-  const canHint=!L.exam&&((s.y==="mc"&&s.o.length>2)||(s.y==="fill"&&s.o.length>2));
+  const lbl={mc:"Escolha",fill:"Complete",order:"Organize",bug:"Encontre o erro",type:"Digite"}[s.y];
+  const canHint=!L.exam&&((s.y==="mc"&&s.o.length>2)||(s.y==="fill"&&s.o.length>2)||(s.y==="bug"&&s.l.length>2));
   let h='<div class="lhd"><span class="tag">'+(L.exam?"Questão "+(L.done+1)+" de "+L.total:lbl)+'</span>'+(canHint?'<button class="hint" id="hintB">'+IC.bulb+'Dica</button>':"")+'</div><h2>'+esc(s.q)+'</h2>';
   const go=L.exam?"Confirmar":"Verificar";
   if(s.y==="mc"){
@@ -720,6 +817,18 @@ function step(){
       setFoot("","",go,L.ans.includes(null));
     };draw();
     if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");const wr=shuf(s.o.map((t,i)=>i).filter(i=>!s.a.includes(s.o[i])&&!L.ans.includes(i)));L.off=wr.slice(0,s.o.length>3?2:1);draw();$("hintB").disabled=true};
+  }else if(s.y==="bug"){
+    B.innerHTML=h+'<div class="lines">'+s.l.map((t,i)=>'<button class="bl" data-i="'+i+'"><i>'+(i+1)+'</i><span>'+hl(t)+'</span></button>').join("")+'</div>';
+    B.querySelectorAll(".bl").forEach(b=>b.onclick=()=>{if(L.checked)return;play("sel");B.querySelectorAll(".bl").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");L.ans=+b.dataset.i;setFoot("","",go)});
+    setFoot("","",go,true);
+    if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");shuf([...B.querySelectorAll(".bl")].filter(b=>+b.dataset.i!==s.a&&+b.dataset.i!==L.ans)).slice(0,s.l.length>3?2:1).forEach(b=>b.classList.add("off"));$("hintB").disabled=true};
+  }else if(s.y==="type"){
+    const parts=s.c.split("___");
+    B.innerHTML=h+'<pre class="c">'+hl(parts[0])+'<span class="blank f">?</span>'+hl(parts.slice(1).join("___"))+'</pre><label class="sr" for="tin" style="font-size:14px;color:var(--mut)">Sua resposta</label><input class="tin" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui">';
+    const ti=$("tin");L.ans="";
+    ti.oninput=()=>{if(L.checked)return;L.ans=ti.value;setFoot("","",go,!ti.value.trim())};
+    ti.onkeydown=e=>{if(e.key==="Enter"&&!$("lsBtn").disabled){e.preventDefault();$("lsBtn").click()}};
+    setFoot("","",go,true);setTimeout(()=>{try{ti.focus({preventScroll:true})}catch(e){}},80);
   }else{
     let o;do{o=shuf(s.l.map((t,i)=>i))}while(s.l.length>1&&o.every((v,i)=>v===i));
     L.ans=[];L.tok=o;
@@ -736,18 +845,23 @@ function step(){
 function grade(s){
   if(s.y==="mc")return{ok:L.ans===s.a,right:s.o[s.a],given:s.o[L.ans]};
   if(s.y==="fill")return{ok:L.ans.every((v,i)=>s.o[v]===s.a[i]),right:s.a.join(", "),given:L.ans.map(v=>s.o[v]).join(", ")};
+  if(s.y==="bug")return{ok:L.ans===s.a,right:"Linha "+(s.a+1)+": "+s.l[s.a].trim(),given:L.ans==null?"":"Linha "+(L.ans+1)+": "+s.l[L.ans].trim()};
+  if(s.y==="type"){const n=v=>String(v).replace(/\s+/g,"").toLowerCase();return{ok:s.a.some(a=>n(a)===n(L.ans)),right:s.a[0],given:String(L.ans||"").trim()}}
   return{ok:L.ans.every((v,i)=>s.l[v]===s.l[i]),right:s.l.join("\n"),given:""};
 }
 function check(){
   const s=L.q[0],g=grade(s);
   L.checked=true;
   if(L.exam){
-    L.log.push({s,ok:g.ok,right:g.right,given:g.given});
+    L.log.push({s,ok:g.ok,right:g.right,given:g.given});srsMark(s,g.ok);
     if(g.ok)L.xp+=L.xpEach;
     play("tap");L.q.shift();L.done++;return step();
   }
   if(s.y==="mc")$("lsBody").querySelectorAll(".opt").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
+  if(s.y==="bug")$("lsBody").querySelectorAll(".bl").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
+  if(s.y==="type"){const ti=$("tin");ti.readOnly=true;ti.classList.add(g.ok?"right":"wrong")}
   const firstTime=!L.missed.has(s);
+  if(firstTime)srsMark(s,g.ok);
   if(firstTime){S.tries++;if(g.ok){S.right++;L.first++}}
   let got=0,comboTxt="";
   if(g.ok){got=firstTime?L.xpEach:Math.ceil(L.xpEach/2);if(firstTime){L.combo++;ev("first")}}else{L.missed.add(s);L.combo=0}
@@ -757,7 +871,7 @@ function check(){
   g.ok?play("ok"):(play("bad"),buzz());
   const msg=g.ok?pick(FR.ok):pick(FR.bad);
   let fb='<div class="fh"><div><b>'+msg+'</b>'+comboTxt+'</div>'+sayBtn((g.ok?"":"Resposta certa: "+g.right.replace(/\n/g," ")+". ")+s.w,"sm")+'</div><p>'+esc(s.w)+'</p>';
-  if(!g.ok&&s.y!=="order")fb+='<p>Resposta certa: <code>'+esc(g.right)+'</code></p>';
+  if(!g.ok&&s.y!=="order"&&s.y!=="bug")fb+='<p>Resposta certa: <code>'+esc(g.right)+'</code></p>';
   if(!g.ok)fb+='<p>'+pick(FR.badSub)+'</p>';
   setFoot(g.ok?"ok":"bad",fb,"Continuar");
   if(got){xpPop(got,$("lsBtn"));const lx=$("lxp");lx.innerHTML=BOLT+L.xp;bump(lx);if(L.combo>=3)setTimeout(()=>play("combo"),180)}
@@ -796,7 +910,7 @@ function finish(){
     '<div class="stats"><div class="stat"><b>'+acc+'%</b><span>Acertos</span></div><div class="stat"><b id="finXp">+0 XP</b><span>Ganhos agora</span></div></div>'+
     '<div class="card bk"><h3>Por assunto</h3>'+Object.keys(by).map(k=>{const p=Math.round(by[k][0]/by[k][1]*100);return '<div><span>'+esc(TRACKS[k].t)+'</span><span class="mb"><i style="width:'+p+'%"></i></span><span>'+by[k][0]+'/'+by[k][1]+'</span></div>'}).join("")+'</div>';
     const wrong=L.log.filter(x=>!x.ok);
-    body+=wrong.length?'<div class="rev"><h3 style="margin:0 0 10px">Revise seus erros</h3>'+wrong.map(x=>'<div class="card"><b>'+esc(x.s.q)+'</b>'+(x.s.c?'<pre class="c" style="margin:10px 0 0">'+hl(x.s.c)+'</pre>':"")+(x.given?'<p>Sua resposta: <code>'+esc(x.given)+'</code></p>':"")+(x.s.y!=="order"?'<p>Certa: <code>'+esc(x.right)+'</code></p>':"")+'<p>'+esc(x.s.w)+'</p><p>'+sayBtn((x.s.y!=="order"?"Resposta certa: "+x.right+". ":"")+x.s.w,"sm")+'</p></div>').join("")+'</div>':'<p class="txt">Nenhum erro. Gabaritou!</p>';
+    body+=wrong.length?'<div class="rev"><h3 style="margin:0 0 10px">Revise seus erros</h3>'+wrong.map(x=>'<div class="card"><b>'+esc(x.s.q)+'</b>'+(x.s.c?'<pre class="c" style="margin:10px 0 0">'+hl(x.s.c)+'</pre>':x.s.y==="bug"?'<pre class="c" style="margin:10px 0 0">'+hl(x.s.l.join("\n"))+'</pre>':"")+(x.given?'<p>Sua resposta: <code>'+esc(x.given)+'</code></p>':"")+(x.s.y!=="order"?'<p>Certa: <code>'+esc(x.right)+'</code></p>':"")+'<p>'+esc(x.s.w)+'</p><p>'+sayBtn((x.s.y!=="order"?"Resposta certa: "+x.right+". ":"")+x.s.w,"sm")+'</p></div>').join("")+'</div>':'<p class="txt">Nenhum erro. Gabaritou!</p>';
     body+='<p style="color:var(--mut);font-size:14px">Simulado de treino feito com as questões do app. As provas oficiais têm outro formato e outras questões.</p>';
   }else{
     acc=L.ex?Math.round(L.first/L.ex*100):100;
@@ -822,7 +936,7 @@ function finish(){
   if(S.auto)speak(title+" Você ganhou "+total+" pontos de experiência.");
 }
 
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&L&&!$("lsBtn").disabled&&!e.target.closest(".opt,.tok,.blank,.say,.hint,summary,input")){e.preventDefault();$("lsBtn").click()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&L&&!$("lsBtn").disabled&&!e.target.closest(".opt,.tok,.blank,.bl,.say,.hint,summary,input,textarea,select")){e.preventDefault();$("lsBtn").click()}});
 if(TTS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 function onb(){$("onb").classList.add("on")}
 const onbDone=tk=>{S.onb=1;S.track=tk;save();$("onb").classList.remove("on");play("go");show("Trilha");renderTrilha();setTimeout(()=>coach("Oi! Eu sou a Nuvi e vou estudar com você. Comece pela lição laranja e complete as missões do dia!","uau","Nuvi"),500)};

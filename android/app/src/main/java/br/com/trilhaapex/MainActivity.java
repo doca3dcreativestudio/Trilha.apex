@@ -2,6 +2,7 @@ package br.com.trilhaapex;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -138,6 +139,8 @@ public class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Voz(), "AndroidTTS");
+        web.addJavascriptInterface(new App(), "AndroidApp");
+        Lembrete.agendar(this);
 
         setContentView(raiz);
         if (estado != null) {
@@ -164,6 +167,46 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean ready() {
             return ttsPronto;
+        }
+    }
+
+    /** Ponte com recursos do Android: lembrete diário, status da sequência e compartilhar. */
+    final class App {
+        @JavascriptInterface
+        public void setReminder(boolean ativo, int hora, int minuto) {
+            Lembrete.prefs(MainActivity.this).edit()
+                    .putBoolean("ativo", ativo)
+                    .putInt("hora", Math.max(0, Math.min(23, hora)))
+                    .putInt("minuto", Math.max(0, Math.min(59, minuto)))
+                    .apply();
+            Lembrete.agendar(MainActivity.this);
+            if (ativo && Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(() -> requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7));
+            }
+        }
+
+        @JavascriptInterface
+        public void setStatus(int sequencia, String ultimoDia) {
+            Lembrete.prefs(MainActivity.this).edit()
+                    .putInt("sequencia", sequencia)
+                    .putString("ultimoDia", ultimoDia == null ? "" : ultimoDia)
+                    .apply();
+        }
+
+        @JavascriptInterface
+        public void share(String texto) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_SUBJECT, "Backup do Trilha Apex");
+                i.putExtra(Intent.EXTRA_TEXT, texto);
+                try {
+                    startActivity(Intent.createChooser(i, "Guardar backup em"));
+                } catch (Exception ignorado) {
+                    // nenhum app para compartilhar
+                }
+            });
         }
     }
 

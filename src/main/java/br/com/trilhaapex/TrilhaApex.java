@@ -45,7 +45,9 @@ public final class TrilhaApex {
             "json", "application/json; charset=utf-8",
             "png", "image/png",
             "svg", "image/svg+xml",
-            "ico", "image/x-icon");
+            "ico", "image/x-icon",
+            "woff2", "font/woff2",
+            "txt", "text/plain; charset=utf-8");
 
     private TrilhaApex() {
     }

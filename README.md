@@ -2,7 +2,7 @@
 
 App para aprender a programar na Salesforce, do zero, em português.
 
-Lições curtas com explicações em palavras simples, código explicado linha por linha, exercícios, sons, leitura em voz alta, simulados, glossário e conquistas.
+Lições curtas com explicações em palavras simples, código explicado linha por linha, exercícios (múltipla escolha, completar, ordenar, encontrar o erro e digitar código), revisão inteligente, laboratório de JavaScript, simulados com banco de questões, mascote com frases de incentivo, missões do dia, baú diário, lembrete diário no Android, backup do progresso, sons, leitura em voz alta, glossário e conquistas.
 
 ## Trilhas
 
@@ -87,3 +87,9 @@ As lições ficam em `src/main/resources/web/c/`, um arquivo por trilha. Cada pa
 - `y: "mc"`: múltipla escolha (`q`, `o` opções, `a` índice da correta, `w` explicação)
 - `y: "fill"`: completar lacunas `___` no código (`o` opções, `a` respostas)
 - `y: "order"`: colocar as linhas `l` na ordem certa
+- `y: "bug"`: tocar na linha com erro (`l` linhas, `a` índice da linha errada)
+- `y: "type"`: digitar o trecho que falta no `___` do código `c` (`a` lista de respostas aceitas)
+
+Outros arquivos: `c/simples.js` (explicações para iniciantes), `c/banco.js` (questões extras dos simulados e desafios do laboratório), `c/extras.js` (glossário, referência e roteiro).
+
+As fontes Lexend e JetBrains Mono estão em `web/fonts`, sob a licença SIL Open Font License (arquivos OFL-*.txt).

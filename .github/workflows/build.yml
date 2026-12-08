@@ -22,7 +22,8 @@ jobs:
             icone: packaging/icon.ico
             instalador: exe
             extra: --win-menu --win-shortcut --win-dir-chooser
-          - os: macos-latest
+          # Intel: a fila de Macs arm64 do GitHub costuma ficar sem vaga.
+          - os: macos-15-intel
             nome: macOS
             icone: packaging/icon.icns
             instalador: dmg
@@ -33,6 +34,7 @@ jobs:
             instalador: deb
             extra: --linux-shortcut
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
