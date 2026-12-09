@@ -24,6 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+code,pre,.mono,.tok,.tin,textarea,.bl,.symb button,.blank{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
@@ -271,6 +272,24 @@ textarea.cod[readonly]{opacity:.85}
 :root[data-theme=dark] .ldica{background:#2e2610;color:#f3e6c4}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ldica{background:#2e2610;color:#f3e6c4}}
 .prog i{background:linear-gradient(90deg,#22c55e,#a3e635)!important}
+.mtabs{display:flex;background:var(--sf);border-radius:14px;padding:4px;gap:4px;margin:0 0 12px}
+.mtabs button{flex:1;min-height:42px;border-radius:11px;font-weight:600;font-size:15px;color:var(--mut)}
+.mtabs button.on{background:var(--bg);color:var(--ink);box-shadow:0 2px 6px rgba(0,30,80,.12)}
+.symb{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.symb::-webkit-scrollbar{display:none}
+.symb button{flex:none;min-width:42px;height:42px;border-radius:10px;background:var(--sf);border:2px solid var(--line);font:600 17px "JetBrains Mono",monospace;box-shadow:0 3px 0 var(--line)}
+.symb button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.wline{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--code);margin-bottom:12px}
+.wline:empty::before{content:"Toque nos blocos abaixo, na ordem certa";color:#7d8bad;font-size:14px;margin:auto}
+.wline .tok{background:#1d2b47;color:#dbe6ff;border-color:#2b3b5c;box-shadow:none;min-height:40px;padding:6px 10px}
+.wpool{display:flex;flex-wrap:wrap;gap:8px}
+.wpool .tok{min-height:44px;padding:8px 12px}
+.wtools{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 10px;font-size:13px;color:var(--mut)}
+.wtools button{min-height:36px;padding:0 12px;border-radius:10px;background:var(--sf);font-weight:600;font-size:13px;color:var(--ink)}
+.whint{background:#fff6dc;color:#3d2c00;border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+.whint code{background:rgba(0,0,0,.07);padding:1px 6px;border-radius:6px;font-family:"JetBrains Mono",monospace}
+:root[data-theme=dark] .whint{background:#2e2610;color:#f3e6c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .whint{background:#2e2610;color:#f3e6c4}}
 .fin>svg{width:140px;height:140px}
 .fin h2{font-size:30px}
 .fin .stats{margin-top:18px;text-align:left}
@@ -341,6 +360,7 @@ textarea.cod[readonly]{opacity:.85}
 .combo{display:inline-block;background:linear-gradient(90deg,#ff6a3d,#ffb300);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-left:6px;vertical-align:middle;animation:bump .5s}
 .coach{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translate(-50%,-24px);opacity:0;z-index:55;display:flex;align-items:center;gap:10px;width:min(92vw,500px);background:var(--bg);color:var(--ink);border:2px solid var(--pri);border-radius:18px;padding:10px 14px 10px 8px;box-shadow:0 12px 32px rgba(5,20,50,.28);transition:transform .4s cubic-bezier(.2,1.5,.4,1),opacity .3s;pointer-events:none;text-align:left;cursor:pointer}
 .coach.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.ls.on~.coach{top:auto;bottom:calc(112px + env(safe-area-inset-bottom))}
 .coach .nuvi{width:62px;height:52px;flex:none}
 .coach b{display:block;font-size:13px;color:var(--pri)}
 .coach span{font-size:15px;line-height:1.35;display:block}
@@ -891,6 +911,22 @@ const normC=t=>normW(String(t).replace(/\/\*[\s\S]*?\*\//g,"").replace(/(^|[^:'"
 const rxS=r=>new RegExp(semAc(r.source),r.flags.replace("g",""));
 function corrige(c,codigo){const n=normC(codigo);return c.ck.filter(([r,m,neg])=>neg?rxS(r).test(n):!rxS(r).test(n)).map(x=>x[1])}
 
+/* ---------- ajuda para escrever código no celular ---------- */
+const SIMB=["(",")","{","}",";","=","<",">","+","'",".",":","[","]","!","&","|","-","*","\""];
+function symbBar(extra){return '<div class="symb" role="toolbar" aria-label="Símbolos">'+(extra||[]).concat(SIMB).map(x=>'<button type="button" data-sy="'+esc(x)+'" aria-label="Inserir '+esc(x)+'">'+esc(x==="\t"?"⇥":x)+'</button>').join("")+'</div>'}
+function ligaSimb(box,campo,onChange){
+  box.querySelectorAll("[data-sy]").forEach(b=>{
+    b.onmousedown=e=>e.preventDefault();
+    b.onclick=()=>{const el=campo();if(!el||el.readOnly)return;const t=b.dataset.sy==="\t"?"    ":b.dataset.sy;const a=el.selectionStart??el.value.length,z=el.selectionEnd??el.value.length;el.value=el.value.slice(0,a)+t+el.value.slice(z);const p=a+t.length;try{el.setSelectionRange(p,p)}catch(e){}el.focus({preventScroll:true});play("tap");onChange(el.value)};
+  });
+}
+function blocos(sol){
+  const re=/'[^']*'|"[^"]*"|<=|>=|==|!=|===|&&|\|\||\+\+|--|\+=|-=|=>|\.\.\.|[A-Za-z_@$][\w$@]*(?:\.[A-Za-z_$][\w$]*)*|\d+(?:\.\d+)?|\S/g;
+  return sol.match(re)||[];
+}
+const ISCAS=["if","while","for","==","=",";",":","{","}","(",")","<",">","<=",">=","++","--","String","Integer","return","new","!="];
+function iscas(tk){const set=new Set(tk);return shuf(ISCAS.filter(x=>!set.has(x))).slice(0,tk.length>8?3:2)}
+
 /* ---------- motor de lição ---------- */
 let L=null,clockT=null;
 function start(lesson,opt){
@@ -965,17 +1001,47 @@ function step(){
     setFoot("","",go,true);
     if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");shuf([...B.querySelectorAll(".bl")].filter(b=>+b.dataset.i!==s.a&&+b.dataset.i!==L.ans)).slice(0,s.l.length>3?2:1).forEach(b=>b.classList.add("off"));$("hintB").disabled=true};
   }else if(s.y==="write"){
-    B.innerHTML=h+(s.c?'<pre class="c">'+hl(s.c)+'</pre>':'')+'<label class="sr" for="tin" style="font-size:14px;color:var(--mut)">Sua resposta</label><input class="tin" id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escreva a linha aqui">';
+    const tk=blocos(s.sol),pool=shuf(tk.concat(iscas(tk)).map((t,i)=>({t,i})));
+    let modo=(L.missed.has(s)||L.exam)?"blk":"dig",texto="",mont=[],nivel=0;
+    B.innerHTML=h+(s.c?'<pre class="c">'+hl(s.c)+'</pre>':'')+
+      '<div class="mtabs" role="tablist"><button id="mDig" role="tab">Digitar</button><button id="mBlk" role="tab">Montar com blocos</button></div>'+
+      '<div id="wDig"><label class="sr" for="tin" style="font-size:14px;color:var(--mut)">Sua resposta</label><input class="tin" id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escreva a linha aqui">'+symbBar()+'</div>'+
+      '<div id="wBlk"><div class="wline" id="wl" aria-live="polite"></div><div class="wtools"><span>Toque num bloco da linha para devolver.</span><button type="button" id="wLimpa">Limpar</button></div><div class="wpool" id="wp"></div></div>'+
+      '<div id="wHint"></div>';
     const ti=$("tin");L.ans="";
-    ti.oninput=()=>{if(L.checked)return;L.ans=ti.value;setFoot("","",go,!ti.value.trim())};
+    const atual=()=>modo==="dig"?texto:mont.map(i=>pool[i].t).join(" ");
+    const sync=()=>{if(L.checked)return;L.ans=atual();setFoot("","",go,!L.ans.trim())};
+    const desenha=()=>{
+      $("mDig").classList.toggle("on",modo==="dig");$("mBlk").classList.toggle("on",modo==="blk");
+      $("mDig").setAttribute("aria-selected",modo==="dig");$("mBlk").setAttribute("aria-selected",modo==="blk");
+      $("wDig").hidden=modo!=="dig";$("wBlk").hidden=modo!=="blk";
+      $("wl").innerHTML=mont.map((i,k)=>'<button class="tok" data-k="'+k+'">'+esc(pool[i].t)+'</button>').join("");
+      $("wp").innerHTML=pool.map((p,i)=>'<button class="tok'+(mont.includes(i)?" used":"")+'" data-i="'+i+'">'+esc(p.t)+'</button>').join("");
+      $("wl").querySelectorAll(".tok").forEach(b=>b.onclick=()=>{if(L.checked)return;play("tap");mont.splice(+b.dataset.k,1);desenha();sync()});
+      $("wp").querySelectorAll(".tok").forEach(b=>b.onclick=()=>{if(L.checked)return;play("sel");mont.push(+b.dataset.i);desenha();sync()});
+      sync();
+    };
+    $("mDig").onclick=()=>{if(L.checked||modo==="dig")return;play("tap");modo="dig";desenha();setTimeout(()=>{try{ti.focus({preventScroll:true})}catch(e){}},50)};
+    $("mBlk").onclick=()=>{if(L.checked||modo==="blk")return;play("tap");modo="blk";desenha()};
+    $("wLimpa").onclick=()=>{if(L.checked)return;play("tap");mont=[];desenha()};
+    ti.oninput=()=>{texto=ti.value;sync()};
     ti.onkeydown=e=>{if(e.key==="Enter"&&!$("lsBtn").disabled){e.preventDefault();$("lsBtn").click()}};
-    setFoot("","",go,true);setTimeout(()=>{try{ti.focus({preventScroll:true})}catch(e){}},80);
-    if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");const w=s.sol.split(/(?=[\s(.])/);toast("Começa assim: "+w.slice(0,Math.max(1,Math.ceil(w.length/3))).join("")+"…");$("hintB").disabled=true};
+    ligaSimb($("wDig"),()=>ti,v=>{texto=v;sync()});
+    desenha();setFoot("","",go,true);
+    if(modo==="dig")setTimeout(()=>{try{ti.focus({preventScroll:true})}catch(e){}},80);
+    else if(L.missed.has(s))setTimeout(()=>coach("Agora com blocos para te ajudar. Monte a linha na ordem certa!","feliz","Nuvi"),200);
+    if(canHint)$("hintB").onclick=()=>{
+      play("tap");nivel++;
+      const n=Math.max(1,Math.ceil(tk.length*nivel/3)),parte=tk.slice(0,n).join(" ");
+      $("wHint").innerHTML='<p class="whint"><b>Dica '+nivel+' de 2:</b> '+(nivel===1?"comece com":"continue assim")+' <code>'+esc(parte)+(n<tk.length?" …":"")+'</code>'+(nivel===1?". Se preferir, toque em <b>Montar com blocos</b>.":"")+'</p>';
+      if(nivel>=2)$("hintB").disabled=true;
+    };
   }else if(s.y==="code"){
     L.ct=0;L.ans=s.start;L.usouSol=false;
-    B.innerHTML=h+'<div class="cdesc">'+s.d+'</div><textarea class="cod" id="cod" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Seu código">'+esc(s.start)+'</textarea><div class="crow"><button id="cReset">Recomeçar</button><button id="cSol" hidden>Ver solução</button></div>';
+    B.innerHTML=h+'<div class="cdesc">'+s.d+'</div><textarea class="cod" id="cod" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Seu código">'+esc(s.start)+'</textarea>'+symbBar(["\t"])+'<div class="crow"><button id="cReset">Recomeçar</button><button id="cSol" hidden>Ver solução</button></div>';
     const ta=$("cod");
     ta.oninput=()=>{L.ans=ta.value};
+    ligaSimb(B,()=>ta,v=>{L.ans=v});
     ta.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const a=ta.selectionStart;ta.value=ta.value.slice(0,a)+"    "+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=a+4;L.ans=ta.value}};
     $("cReset").onclick=()=>{if(ta.readOnly)return;ta.value=s.start;L.ans=s.start;play("tap")};
     $("cSol").onclick=()=>{L.usouSol=true;ta.readOnly=false;ta.value=s.sol;L.ans=s.sol;L.checked=false;L.lastOk=false;setFoot("","","Verificar");play("tap");toast("Leia a solução com calma e toque em Verificar.")};
@@ -983,9 +1049,10 @@ function step(){
     if(canHint)$("hintB").onclick=()=>{play("tap");const f=corrige(s,ta.value);toast(f.length?"Dica: "+f[0]:"Parece tudo certo! Toque em Verificar.")};
   }else if(s.y==="type"){
     const parts=s.c.split("___");
-    B.innerHTML=h+'<pre class="c">'+hl(parts[0])+'<span class="blank f">?</span>'+hl(parts.slice(1).join("___"))+'</pre><label class="sr" for="tin" style="font-size:14px;color:var(--mut)">Sua resposta</label><input class="tin" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui">';
+    B.innerHTML=h+'<pre class="c">'+hl(parts[0])+'<span class="blank f">?</span>'+hl(parts.slice(1).join("___"))+'</pre><label class="sr" for="tin" style="font-size:14px;color:var(--mut)">Sua resposta</label><input class="tin" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui">'+symbBar()+'';
     const ti=$("tin");L.ans="";
     ti.oninput=()=>{if(L.checked)return;L.ans=ti.value;setFoot("","",go,!ti.value.trim())};
+    ligaSimb(B,()=>ti,v=>{if(L.checked)return;L.ans=v;setFoot("","",go,!v.trim())});
     ti.onkeydown=e=>{if(e.key==="Enter"&&!$("lsBtn").disabled){e.preventDefault();$("lsBtn").click()}};
     setFoot("","",go,true);setTimeout(()=>{try{ti.focus({preventScroll:true})}catch(e){}},80);
   }else{
@@ -1012,7 +1079,7 @@ function grade(s){
 }
 function check(){
   const s=L.q[0],g=grade(s);
-  L.checked=true;
+  L.checked=true;clearTimeout(coachT);$("coach").classList.remove("on");
   if(s.y==="code"){
     L.ct++;const ta=$("cod");ta.readOnly=true;
     if(g.ok){
@@ -1040,7 +1107,7 @@ function check(){
   }
   if(s.y==="mc")$("lsBody").querySelectorAll(".opt").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
   if(s.y==="bug")$("lsBody").querySelectorAll(".bl").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
-  if(s.y==="type"||s.y==="write"){const ti=$("tin");ti.readOnly=true;ti.classList.add(g.ok?"right":"wrong")}
+  if(s.y==="type"||s.y==="write"){const ti=$("tin");ti.readOnly=true;ti.classList.add(g.ok?"right":"wrong");const wl=$("wl");if(wl&&!$("wBlk").hidden)wl.style.borderColor=g.ok?"var(--ok)":"var(--bad)"}
   const firstTime=!L.missed.has(s);
   if(firstTime)srsMark(s,g.ok);
   if(firstTime){S.tries++;if(g.ok){S.right++;L.first++}}
