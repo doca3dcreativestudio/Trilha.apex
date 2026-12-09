@@ -96,8 +96,10 @@ As lições ficam em `src/main/resources/web/c/`, um arquivo por trilha. Cada pa
 - `y: "fill"`: completar lacunas `___` no código (`o` opções, `a` respostas)
 - `y: "order"`: colocar as linhas `l` na ordem certa
 - `y: "bug"`: tocar na linha com erro (`l` linhas, `a` índice da linha errada)
+- `y: "write"`: escrever uma linha inteira (`rx` lista de expressões aceitas, comparadas sem espaços, acentos e maiúsculas; `sol` resposta modelo)
+- `y: "code"`: desafio de código (`d` enunciado, `start` código inicial, `ck` lista de `[expressão, mensagem]` ou `[expressão, mensagem, true]` para o que é proibido, `sol` solução)
 - `y: "type"`: digitar o trecho que falta no `___` do código `c` (`a` lista de respostas aceitas)
 
-Outros arquivos: `c/simples.js` (explicações para iniciantes), `c/banco.js` (questões extras dos simulados e desafios do laboratório), `c/extras.js` (glossário, referência e roteiro).
+Outros arquivos: `c/fixacao.js` (3 exercícios de fixação por lição), `c/codigo.js` (desafios de código com corretor e miniprojetos), `c/lab.js` (40 desafios do laboratório de JavaScript), `c/gerador.js` (treino infinito), `c/simples.js` (explicações para iniciantes), `c/banco.js` (questões extras dos simulados e desafios do laboratório), `c/extras.js` (glossário, referência e roteiro).
 
 As fontes Lexend e JetBrains Mono estão em `web/fonts`, sob a licença SIL Open Font License (arquivos OFL-*.txt).

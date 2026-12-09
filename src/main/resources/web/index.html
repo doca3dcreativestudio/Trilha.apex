@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trilha Apex</title>
-<meta name="claude:search" content="App para aprender a programar na Salesforce, em português, com trilhas de Lógica de programação para iniciantes, Plataforma, Apex, JavaScript, LWC, Integrações, Ferramentas e Agentforce. Começa com um cadastro (nome e e-mail ou login social) e aceite dos Termos de Uso; o app chama o aluno pelo nome. O aluno é acompanhado pela mascote Nuvi, com frases de incentivo, missões do dia, baú diário, combos e confete; faz lições curtas com explicações em palavras simples, código explicado linha por linha que podem ser ouvidas em voz alta, exercícios de múltipla escolha, completar código e ordenar linhas, com sons, XP, sequência de dias, simulados de certificação, glossário e conquistas. Visual de app de celular em azul com detalhes em coral, no estilo de apps como Mimo ou Duolingo.">
+<meta name="claude:search" content="App para aprender a programar na Salesforce, em português, com trilhas de Lógica de programação para iniciantes, Plataforma, Apex, JavaScript, LWC, Integrações, Ferramentas e Agentforce. Começa com um cadastro (nome e e-mail ou login social) e aceite dos Termos de Uso; o app chama o aluno pelo nome. Tem fixação em toda lição, desafios de código com corretor automático, miniprojetos, treino infinito e desafio do dia, com sons festivos e uma cor por trilha. O aluno é acompanhado pela mascote Nuvi, com frases de incentivo, missões do dia, baú diário, combos e confete; faz lições curtas com explicações em palavras simples, código explicado linha por linha que podem ser ouvidas em voz alta, exercícios de múltipla escolha, completar código e ordenar linhas, com sons, XP, sequência de dias, simulados de certificação, glossário e conquistas. Visual de app de celular em azul com detalhes em coral, no estilo de apps como Mimo ou Duolingo.">
 <style>
 @font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(fonts/lexend-400.woff2) format("woff2")}
 @font-face{font-family:Lexend;font-weight:500;font-display:swap;src:url(fonts/lexend-500.woff2) format("woff2")}
@@ -20,8 +20,10 @@
    COLOUR/TYPE: azul nuvem dominante, tinta azul-escura, coral para sequência; Lexend + JetBrains Mono
    LAYOUT: coluna de app (máx 560px), abas inferiores, lição em tela cheia */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1322);--sf:light-dark(#eef4ff,#152037);--sf2:light-dark(#dfe9fb,#1d2b47);--ink:light-dark(#0a2540,#e8eefb);--mut:light-dark(#5a6b85,#93a3c0);--pri:light-dark(#0b6bcb,#4c9dff);--pri-d:light-dark(#08529c,#2f7fe0);--on:#fff;--acc:#ff6a3d;--ok:light-dark(#178a5c,#3ccf8e);--ok-bg:light-dark(#e3f7ee,#10301f);--bad:light-dark(#d33a3f,#ff7377);--bad-bg:light-dark(#fde8e8,#3a1517);--code:#0f1b30;--line:light-dark(#d7e1f0,#25344f)}
+:root{--tc:#2563eb;--ok:light-dark(#16a34a,#4ade80);--ok-bg:light-dark(#dcfce7,#0f2e1b);--gold:#f59e0b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
@@ -36,7 +38,7 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 <div class="app">
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--pri);color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,var(--tc),color-mix(in srgb,var(--tc) 62%,#ff6a3d));transition:background .5s;color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
 .top .row{display:flex;align-items:center;gap:8px}
 .brand{font-weight:700;font-size:20px;flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;min-height:34px}
@@ -63,7 +65,8 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .tracks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 4px;scrollbar-width:none}
 .tracks::-webkit-scrollbar{display:none}
 .tc{flex:none;scroll-snap-align:start;width:148px;text-align:left;background:var(--sf);border:2px solid transparent;border-radius:16px;padding:12px 14px;min-height:92px;display:flex;flex-direction:column;gap:4px}
-.tc.on{border-color:var(--pri);background:var(--bg);box-shadow:0 4px 0 var(--pri)}
+.tc{border-top:6px solid var(--c,var(--pri))!important}.tc.on{border-color:var(--c,var(--pri));background:var(--bg);box-shadow:0 4px 0 var(--c,var(--pri))}
+.tc b{color:var(--ink)}
 .tc small{color:var(--mut);font-size:12px}
 .tc b{font-size:16px;line-height:1.2}
 .tc .mb{height:6px;background:var(--sf2);border-radius:9px;overflow:hidden;margin-top:auto}
@@ -71,7 +74,7 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .tdesc{padding:8px 18px 0;color:var(--mut);font-size:14px;margin:0}
 .unit{padding:18px 18px 4px}
 .uhead{background:var(--sf);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}
-.uhead .n{flex:none;width:44px;height:44px;border-radius:14px;background:var(--pri);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:18px}
+.uhead .n{flex:none;width:44px;height:44px;border-radius:14px;background:var(--tc);box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 65%,#000);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:18px}
 .uhead h2{margin:0;font-size:18px;line-height:1.2}
 .uhead p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .uhead .pct{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
@@ -80,7 +83,8 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .dot{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--mut);box-shadow:0 6px 0 var(--line);transition:transform .12s}
 .dot:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
 .dot svg{width:30px;height:30px}
-.node.done .dot{background:var(--pri);color:var(--on);box-shadow:0 6px 0 var(--pri-d)}
+.node.done .dot{background:var(--tc);color:var(--on);box-shadow:0 6px 0 color-mix(in srgb,var(--tc) 65%,#000)}
+.node.cur .dot{background:linear-gradient(180deg,#ffb020,#ff6a3d)!important}
 .node.cur .dot{background:var(--acc);color:#fff;box-shadow:0 6px 0 #c94a22;width:84px;height:84px;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{outline:0 solid rgba(255,106,61,.35)}50%{outline:10px solid rgba(255,106,61,0)}}
 .node .lbl{font-size:14px;font-weight:500;text-align:center;max-width:180px;line-height:1.3}
@@ -233,9 +237,40 @@ details.more p{margin:0 0 10px}
 .fb p{margin:4px 0 0;font-size:15px}
 .lsFoot.ok{background:var(--ok-bg)}.lsFoot.ok .fb{display:block}.lsFoot.ok .fb b{color:var(--ok)}
 .lsFoot.bad{background:var(--bad-bg)}.lsFoot.bad .fb{display:block}.lsFoot.bad .fb b{color:var(--bad)}
+.ls .big:not([disabled]){background:#22c55e;box-shadow:0 5px 0 #15803d;color:#fff}
+.ls .big.ghost:not([disabled]){background:var(--sf);color:var(--ink);box-shadow:0 5px 0 var(--line)}
 .lsFoot.ok .big{background:var(--ok);box-shadow:0 5px 0 #0f6b46}
 .lsFoot.bad .big{background:var(--bad);box-shadow:0 5px 0 #9c2328}
-.fin{text-align:center;padding-top:16px}
+.fin{text-align:center;padding-top:16px;position:relative;isolation:isolate}
+.fin::before{content:"";position:absolute;left:50%;top:-70px;width:460px;height:460px;margin-left:-230px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tc) 20%,transparent) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip.fire svg{animation:flame 1.3s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes flame{50%{transform:scale(1.18) rotate(-4deg)}}
+.tabs button.on{color:var(--tc)}
+.cdesc{font-size:16px;margin:0 0 12px;background:var(--sf);border-radius:14px;padding:12px 14px}
+.cdesc code{background:var(--sf2);padding:1px 6px;border-radius:6px;font-size:.88em}
+textarea.cod{width:100%;min-height:210px;border-radius:14px;border:2px solid var(--code);background:var(--code);color:#dbe6ff;padding:12px;font:14px/1.6 "JetBrains Mono",monospace;resize:vertical;tab-size:4}
+textarea.cod:focus{outline:3px solid #22c55e;outline-offset:1px}
+textarea.cod[readonly]{opacity:.85}
+.crow{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.crow button{min-height:40px;padding:0 14px;border-radius:12px;background:var(--sf);font-weight:600;font-size:14px}
+.crow button[hidden]{display:none}
+.fails{margin:6px 0 0;padding-left:20px;font-size:15px}.fails li{margin:2px 0}
+.lvl-chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.lv1{background:#dcfce7;color:#166534}.lv2{background:#fef3c7;color:#92400e}.lv3{background:#fee2e2;color:#991b1b}
+.dcl{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.dci{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;min-height:52px;border:2px solid transparent}
+.dci:hover{border-color:var(--line)}
+.dci b{flex:1;font-size:15px;font-weight:600}
+.dci .ck{color:var(--ok);font-weight:800}
+.dd{display:flex;align-items:center;gap:12px;margin-top:6px;padding:12px;border-radius:14px;background:linear-gradient(110deg,color-mix(in srgb,var(--tc) 16%,var(--bg)),color-mix(in srgb,#ff6a3d 14%,var(--bg)))}
+.dd div{flex:1}.dd b{display:block;font-size:14px}.dd span{font-size:13px;color:var(--mut)}
+.ddb{min-height:40px;padding:0 12px;border-radius:12px;background:linear-gradient(90deg,#ff6a3d,#f59e0b);color:#fff;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 3px 0 #c2410c}
+.labbar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);margin:-4px 0 10px}.labbar .mb{flex:1;height:8px;background:var(--sf2);border-radius:9px;overflow:hidden}.labbar .mb i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635)}
+.ldica{background:#fff6dc;color:#3d2c00;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+:root[data-theme=dark] .ldica{background:#2e2610;color:#f3e6c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ldica{background:#2e2610;color:#f3e6c4}}
+.prog i{background:linear-gradient(90deg,#22c55e,#a3e635)!important}
 .fin>svg{width:140px;height:140px}
 .fin h2{font-size:30px}
 .fin .stats{margin-top:18px;text-align:left}
@@ -399,7 +434,11 @@ details.more p{margin:0 0 10px}
 <script src="c/devops.js"></script>
 <script src="c/agentforce.js"></script>
 <script src="c/simples.js"></script>
+<script src="c/fixacao.js"></script>
+<script src="c/codigo.js"></script>
 <script src="c/banco.js"></script>
+<script src="c/lab.js"></script>
+<script src="c/gerador.js"></script>
 <script src="c/extras.js"></script>
 <script src="c/config.js"></script>
 <script src="c/termos.js"></script>
@@ -461,21 +500,37 @@ function ask(t,p,yes,yesTxt,noTxt){$("mT").textContent=t;$("mP").textContent=p;$
 $("mNo").onclick=()=>$("modal").classList.remove("on");
 
 /* ---------- sons ---------- */
-let AC=null;
-function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC}
-function tone(f,d,type,t0,vol,f2){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+let AC=null,MS=null;
+function ac(){
+  if(!AC){try{
+    AC=new(window.AudioContext||window.webkitAudioContext)();
+    const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;
+    const mg=AC.createGain();mg.gain.value=.9;mg.connect(comp);comp.connect(AC.destination);
+    const dl=AC.createDelay();dl.delayTime.value=.13;const fb=AC.createGain();fb.gain.value=.27;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3800;const wet=AC.createGain();wet.gain.value=.2;
+    dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(mg);MS={mg,dl};
+  }catch(e){AC=null}}
+  if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC;
+}
+function outp(n,wet){n.connect(MS.mg);if(wet)n.connect(MS.dl)}
+function note(f,t0,d,o){o=o||{};const a=ac();if(!a)return;const t=a.currentTime+(t0||0),os=a.createOscillator(),g=a.createGain();os.type=o.type||"sine";os.frequency.setValueAtTime(f,t);if(o.bend)os.frequency.exponentialRampToValueAtTime(o.bend,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.12,t+(o.at||.008));g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);outp(g,o.wet!==false);os.start(t);os.stop(t+d+.05)}
+function bell(f,t0,d,v){v=v||.12;note(f,t0,d,{vol:v});note(f*2,t0,d*.6,{vol:v*.32});note(f*3.01,t0,d*.32,{vol:v*.14})}
+function noise(t0,d,o){const a=ac();if(!a)return;o=o||{};const t=a.currentTime+(t0||0),len=Math.max(1,Math.floor(a.sampleRate*d)),buf=a.createBuffer(1,len,a.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=Math.random()*2-1;const src=a.createBufferSource();src.buffer=buf;const f=a.createBiquadFilter();f.type=o.ft||"highpass";f.frequency.value=o.f||5000;const g=a.createGain();g.gain.setValueAtTime(o.vol||.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f);f.connect(g);outp(g,false);src.start(t);src.stop(t+d)}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const kick=t=>note(165,t,.2,{bend:45,vol:.45,wet:false});
+const snare=t=>{noise(t,.15,{ft:"bandpass",f:1900,vol:.14});note(200,t,.08,{vol:.08,wet:false,type:"triangle"})};
+const hat=t=>noise(t,.045,{f:7500,vol:.045});
 const SFX={
-  tap:()=>tone(430,.05,"triangle",0,.07),
-  sel:()=>tone(660,.07,"triangle",0,.1),
-  ok:()=>{tone(660,.12,"sine",0,.18);tone(990,.2,"sine",.1,.18)},
-  bad:()=>tone(260,.3,"sawtooth",0,.06,150),
-  go:()=>{tone(523,.1,"sine",0,.12);tone(784,.16,"sine",.09,.12)},
-  win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,"triangle",i*.1,.14)),
-  badge:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.18,"sine",i*.07,.12)),
-  coin:()=>{tone(988,.08,"square",0,.05);tone(1319,.16,"square",.07,.05)},
-  combo:()=>[660,880,1100,1320].forEach((f,i)=>tone(f,.09,"triangle",i*.05,.1)),
-  level:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.22,"triangle",i*.1,.13)),
-  chest:()=>{tone(392,.1,"sine",0,.12);tone(587,.1,"sine",.1,.12);tone(784,.3,"sine",.2,.14);tone(1175,.3,"triangle",.32,.08)}
+  tap:()=>note(900,0,.05,{vol:.05,bend:1300,wet:false}),
+  sel:()=>{note(mtof(79),0,.07,{vol:.07,type:"triangle"});note(mtof(84),.04,.1,{vol:.06,type:"triangle"})},
+  ok:()=>{const k=Math.min((L&&L.combo)||0,9),b=72+k;[0,4,7,12].forEach((st,i)=>bell(mtof(b+st),i*.055,.55,.11));noise(.12,.28,{f:8500,vol:.025})},
+  bad:()=>{note(mtof(57),0,.15,{type:"triangle",vol:.13,bend:mtof(55)});note(mtof(52),.13,.3,{type:"triangle",vol:.11,bend:mtof(50)})},
+  go:()=>{noise(0,.3,{ft:"bandpass",f:1400,vol:.045});[60,64,67,72].forEach((m,i)=>note(mtof(m),.04+i*.05,.24,{type:"triangle",vol:.08}))},
+  coin:()=>{note(mtof(83),0,.08,{type:"square",vol:.045});note(mtof(88),.07,.32,{type:"square",vol:.045})},
+  combo:()=>{const k=Math.min((L&&L.combo)||3,10);[0,4,7,11,12].forEach((st,i)=>note(mtof(76+k+st),i*.045,.13,{type:"square",vol:.032}));noise(.22,.32,{f:9000,vol:.028})},
+  win:()=>{[[60,0],[64,.12],[67,.24],[72,.36],[67,.52],[72,.64]].forEach(([m,t])=>{note(mtof(m),t,.22,{type:"square",vol:.045});note(mtof(m+12),t,.18,{type:"triangle",vol:.055})});[60,64,67,72,76].forEach(m=>bell(mtof(m),.8,1.3,.065));[0,.24,.48,.8].forEach(kick);[.12,.36,.6].forEach(snare);for(let i=0;i<6;i++)hat(i*.12);noise(.8,.7,{f:6500,vol:.045})},
+  level:()=>{[[60,64,67],[65,69,72],[67,71,74],[72,76,79]].forEach((c,i)=>{c.forEach((m,j)=>note(mtof(m),i*.28+j*.03,.32,{type:"square",vol:.032}));kick(i*.28);if(i%2)snare(i*.28);hat(i*.28+.14)});[72,76,79,84,88].forEach((m,i)=>bell(mtof(m),1.15+i*.06,1.3,.075));noise(1.15,.9,{f:7000,vol:.045})},
+  badge:()=>[84,86,88,91,93,96].forEach((m,i)=>bell(mtof(m),i*.05,.5,.055)),
+  chest:()=>{note(mtof(48),0,.14,{type:"triangle",vol:.12,bend:mtof(55)});for(let i=0;i<6;i++)note(mtof(83+(i%2)*5),.15+i*.07,.12,{type:"square",vol:.032});[72,76,79,84].forEach((m,i)=>bell(mtof(m),.62+i*.04,.9,.065))}
 };
 function play(n){if(S.snd){try{SFX[n]()}catch(e){}}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
@@ -524,7 +579,7 @@ function header(){
   if(xe.dataset.v===undefined)xe.textContent=S.xp;else if(+xe.dataset.v!==S.xp){countUp(xe,+xe.dataset.v,S.xp,900);bump(xe.parentNode)}
   xe.dataset.v=S.xp;
   if(se.dataset.v!==undefined&&+se.dataset.v!==cs)bump(se.parentNode);
-  se.textContent=cs;se.dataset.v=cs;
+  se.textContent=cs;se.dataset.v=cs;se.parentNode.classList.toggle("fire",cs>0);
   const dx=dayXp();$("goalTxt").textContent="Meta diária "+Math.min(dx,S.goal)+"/"+S.goal+" XP";
   $("goalBar").style.width=Math.min(100,dx/S.goal*100)+"%";
   $("sndBtn").innerHTML=S.snd?IC.spk:IC.mute;$("sndBtn").setAttribute("aria-pressed",S.snd);
@@ -532,11 +587,13 @@ function header(){
 $("sndBtn").onclick=()=>{S.snd=!S.snd;save();header();renderPerfil();if(S.snd)play("sel");toast(S.snd?"Sons ligados":"Sons desligados")};
 
 /* ---------- trilhas ---------- */
+const TC={logica:"#8b5cf6",plataforma:"#0d9488",apex:"#2563eb",js:"#ca8a04",lwc:"#db2777",integracao:"#ea580c",devops:"#059669",agentforce:"#4f46e5"};
+function setTC(tk){document.documentElement.style.setProperty("--tc",TC[tk]||"#2563eb")}
 function nextId(tk){const n=trackLessons(tk).find(f=>!S.done[f.id]);return n?n.id:null}
 function renderTrilha(){
   SAY=[];
-  const tk=S.track,T=TRACKS[tk],nx=nextId(tk);let k=0;const X=[0,52,72,52,0,-52,-72,-52];
-  let h=renderDaily()+'<div class="tracks" role="tablist" aria-label="Escolha a trilha">'+ORDER.map((id,i)=>{const n=trackLessons(id).length,d=trackDone(id);return '<button class="tc'+(id===tk?" on":"")+'" role="tab" aria-selected="'+(id===tk)+'" data-tk="'+id+'"><small>Trilha '+(i+1)+'</small><b>'+esc(TRACKS[id].t)+'</b><small>'+d+' de '+n+' lições</small><span class="mb"><i style="width:'+(d/n*100)+'%"></i></span></button>'}).join("")+'</div>';
+  const tk=S.track,T=TRACKS[tk],nx=nextId(tk);let k=0;setTC(tk);const X=[0,52,72,52,0,-52,-72,-52];
+  let h=renderDaily()+'<div class="tracks" role="tablist" aria-label="Escolha a trilha">'+ORDER.map((id,i)=>{const n=trackLessons(id).length,d=trackDone(id);return '<button class="tc'+(id===tk?" on":"")+'" style="--c:'+(TC[id]||"#2563eb")+'" role="tab" aria-selected="'+(id===tk)+'" data-tk="'+id+'"><small>Trilha '+(i+1)+'</small><b>'+esc(TRACKS[id].t)+'</b><small>'+d+' de '+n+' lições</small><span class="mb"><i style="width:'+(d/n*100)+'%"></i></span></button>'}).join("")+'</div>';
   h+='<p class="tdesc">'+esc(T.d)+'</p>';
   h+=T.U.map((u,ui)=>{
     const n=u.L.filter((l,li)=>S.done[tk+":"+ui+"-"+li]).length;
@@ -553,6 +610,7 @@ $("vTrilha").addEventListener("click",e=>{
   if(t){play("tap");const tk=t.dataset.tk,mudou=tk!==S.track;S.track=tk;save();renderTrilha();window.scrollTo(0,0);if(mudou)coach(pick(FR.track[tk]||FR.motiv),"feliz",TRACKS[tk].t);return}
   const cl=e.target.closest("[data-claim]");if(cl)return claim(cl.dataset.claim,cl);
   const ch=e.target.closest("#chestB");if(ch)return openChest(ch);
+  if(e.target.closest("#ddB")){play("tap");return startDC(dailyIdx(),true)}
   const b=e.target.closest(".dot");if(!b)return;
   const f=flat.find(x=>x.id===b.dataset.id);
   if(!S.done[f.id]&&f.id!==nextId(f.tk)){play("bad");return toast("Conclua a lição anterior para liberar esta.")}
@@ -560,34 +618,45 @@ $("vTrilha").addEventListener("click",e=>{
 });
 
 /* ---------- praticar ---------- */
-const exPool=f=>{const p=[];flat.forEach(x=>{if(f(x))x.l.s.forEach(s=>{if(s.y!=="learn")p.push(s)})});return p};
+const exPool=f=>{const p=[];flat.forEach(x=>{if(f(x))x.l.s.forEach(s=>{if(s.y!=="learn"&&s.y!=="code")p.push(s)})});return p};
+const LVN={1:"Fácil",2:"Médio",3:"Difícil"};
 function renderPraticar(){
   const rev=exPool(x=>S.done[x.id]),due=dueList();
   const B2=(window.BANK||[]);
   const pd=exPool(x=>PD.includes(x.tk)).concat(B2.filter(b=>PD.includes(b._tk))),all=exPool(()=>true).concat(B2);
   $("vPraticar").innerHTML='<h1>Praticar</h1><p>Revise no tempo certo, teste-se em simulados e escreva código no laboratório.</p>'+
   '<div class="card"><h3>Revisão inteligente</h3><p>'+(due.length?'<b style="color:var(--acc)">'+due.length+(due.length>1?" questões esperando":" questão esperando")+' revisão hoje.</b> ':'')+(rev.length||due.length?"O app traz de volta o que você errou e repassa o que acertou em intervalos cada vez maiores (1, 3, 7, 16 dias), o jeito mais eficiente de não esquecer. Cada acerto vale 5 XP.":"Conclua uma lição para liberar a revisão.")+'</p><button class="big" id="goRev"'+(rev.length||due.length?"":" disabled")+'>'+(due.length?"Revisar agora":"Começar revisão")+'</button></div>'+
+  '<div class="card"><h3>Treino infinito</h3><p>Questões novas a cada rodada, criadas na hora com números e nomes sorteados: contas, laços, listas, decisões e bulkificação. Nunca acaba! Cada acerto vale 3 XP.</p><button class="big" id="goTreino">Treinar 10 questões</button></div>'+
+  '<div class="card"><h3>Desafios de código</h3><p>Escreva Apex e LWC de verdade. O corretor confere seu código e diz o que falta. Cada desafio vencido vale até 35 XP.</p><div class="labbar"><span>'+Object.keys(S.dc||{}).length+' de '+(window.APEXC||[]).length+'</span><span class="mb"><i style="width:'+(Object.keys(S.dc||{}).length/Math.max(1,(window.APEXC||[]).length)*100)+'%"></i></span></div><div class="dcl">'+(window.APEXC||[]).map((c,i)=>'<button class="dci" data-dc="'+i+'"><b>'+esc(c.q)+'<span class="lvl-chip lv'+(c.lv||1)+'">'+LVN[c.lv||1]+'</span></b>'+((S.dc||{})[i]?'<span class="ck" aria-label="Feito">✓</span>':'<span aria-hidden="true">'+IC.chev.replace('<svg','<svg width="20" height="20"')+'</span>')+'</button>').join("")+'</div></div>'+
   '<div class="card"><h3>Simulado Platform Developer</h3><p>20 questões de Plataforma, Apex, JavaScript e LWC, cronometradas e sem correção na hora, como numa prova. No fim você vê o resultado por assunto e a explicação de cada erro. Vale 2 XP por acerto.</p><button class="big" id="goPd">Começar simulado</button></div>'+
   '<div class="card"><h3>Simulado geral</h3><p>20 questões de todas as trilhas, incluindo integrações, ferramentas e Agentforce.</p><button class="big ghost" id="goAll">Começar simulado geral</button></div>'+
   '<div class="stats"><div class="stat"><b>'+S.bestExam+'%</b><span>Melhor simulado</span></div><div class="stat"><b>'+S.exams+'</b><span>Simulados feitos</span></div></div>'+
   '<div class="card lab" id="lab"></div>';
   $("goRev").onclick=()=>{const d=due.slice(0,10),ids=new Set(d);const extra=shuf(rev.filter(x=>!ids.has(x))).slice(0,Math.max(0,8-d.length));start({id:"pratica",t:"Revisão inteligente",s:d.concat(extra)},{xp:5})};
   renderLab();
+  $("goTreino").onclick=()=>start({id:"treino",t:"Treino infinito",s:(window.genQuestoes?genQuestoes(10):[])},{xp:3});
+  $("vPraticar").querySelectorAll("[data-dc]").forEach(b=>b.onclick=()=>{play("tap");startDC(+b.dataset.dc,false)});
   $("goPd").onclick=()=>start({id:"exam",t:"Simulado Platform Developer",s:shuf(pd).slice(0,20)},{xp:2,exam:true});
   $("goAll").onclick=()=>start({id:"exam",t:"Simulado geral",s:shuf(all).slice(0,20)},{xp:2,exam:true});
 }
 
 /* ---------- laboratório de JavaScript ---------- */
-let labI=0,labW=null;
+let labI=0,labW=null;const labT={};
 function renderLab(){
-  const LB=window.LAB||[];if(!LB.length||!$("lab"))return;S.lab=S.lab||{};
-  const c=LB[labI];
+  const LB=window.LAB||[];if(!LB.length||!$("lab"))return;S.lab=S.lab||{};S.labSol=S.labSol||{};
+  const c=LB[labI],tot=LB.filter(x=>x.expect!=null).length,feitos=LB.filter((x,i)=>x.expect!=null&&S.lab[i]).length;
+  const NV={1:"Nível 1 · Primeiros passos",2:"Nível 2 · Listas, funções e objetos",3:"Nível 3 · Lógica de negócio"};
+  const grp=[1,2,3].map(lv=>'<optgroup label="'+NV[lv]+'">'+LB.map((x,i)=>x.lv===lv?'<option value="'+i+'"'+(i===labI?" selected":"")+'>'+(S.lab[i]?"✓ ":"")+esc(x.t)+'</option>':"").join("")+'</optgroup>').join("");
   $("lab").innerHTML='<h3>Laboratório de JavaScript</h3><p>Escreva código de verdade e rode aqui mesmo. Cada desafio resolvido vale 10 XP.</p>'+
-  '<select id="labSel" aria-label="Escolha o desafio">'+LB.map((x,i)=>'<option value="'+i+'"'+(i===labI?" selected":"")+'>'+(S.lab[i]?"✓ ":"")+esc(x.t)+'</option>').join("")+'</select>'+
-  '<p class="ldesc">'+esc(c.d)+(S.lab[labI]?' <span class="done">Resolvido</span>':'')+'</p>'+
-  '<textarea id="labCode" spellcheck="false" autocapitalize="off" aria-label="Código">'+esc(c.start)+'</textarea>'+
-  '<div class="row"><button class="big" id="labRun">Rodar código</button><button class="big ghost" id="labReset" style="flex:0 0 auto;width:auto;padding:0 16px">Recomeçar</button></div>'+
+  '<div class="labbar"><span>'+feitos+' de '+tot+' resolvidos</span><span class="mb"><i style="width:'+(feitos/tot*100)+'%"></i></span></div>'+
+  '<select id="labSel" aria-label="Escolha o desafio">'+grp+'</select>'+
+  '<p class="ldesc">'+(c.lv?'<span class="lvl-chip lv'+c.lv+'" style="margin:0 6px 0 0">'+LVN[c.lv]+'</span>':'')+esc(c.d)+(S.lab[labI]?' <span class="done">Resolvido</span>':'')+'</p><div id="labDica"></div>'+
+  '<textarea id="labCode" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Código">'+esc(c.start)+'</textarea>'+
+  '<div class="row"><button class="big" id="labRun">Rodar código</button>'+(c.dica?'<button class="big ghost" id="labHint" style="flex:0 0 auto;width:auto;padding:0 16px">Dica</button>':'')+'<button class="big ghost" id="labReset" style="flex:0 0 auto;width:auto;padding:0 16px">Recomeçar</button></div>'+
+  (c.sol?'<button class="big ghost" id="labSol" style="margin-bottom:10px"'+((labT[labI]||0)>=3?'':' hidden')+'>Ver solução</button>':'')+
   '<pre class="out" id="labOut" aria-live="polite">A saída do console.log aparece aqui.</pre>';
+  if($("labHint"))$("labHint").onclick=()=>{play("tap");$("labDica").innerHTML='<p class="ldica"><b>Dica:</b> '+esc(c.dica)+'</p>'};
+  if($("labSol"))$("labSol").onclick=()=>{play("tap");S.labSol[labI]=1;save();$("labCode").value=c.sol;$("labDica").innerHTML='<p class="ldica">Esta é uma solução possível. Rode para ver o resultado e compare com a sua. Depois de ver a solução, este desafio não vale XP.</p>'};
   $("labSel").onchange=e=>{labI=+e.target.value;play("tap");renderLab()};
   $("labReset").onclick=()=>{$("labCode").value=c.start;play("tap")};
   $("labCode").onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target,a=t.selectionStart;t.value=t.value.slice(0,a)+"  "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=a+2}};
@@ -595,7 +664,7 @@ function renderLab(){
 }
 function runLab(c,i){
   const out=$("labOut"),code=$("labCode").value;out.className="out";out.textContent="Rodando...";play("tap");
-  const src="onmessage=e=>{const o=[];const f=v=>typeof v==='string'?v:(()=>{try{return JSON.stringify(v)}catch(_){return String(v)}})();const c={log:(...a)=>o.push(a.map(f).join(' ')),info:(...a)=>o.push(a.map(f).join(' ')),warn:(...a)=>o.push(a.map(f).join(' ')),error:(...a)=>o.push('Erro: '+a.map(f).join(' '))};try{(new Function('console',e.data))(c);postMessage({o})}catch(err){postMessage({o,err:(err&&err.name?err.name+': ':'')+(err&&err.message||String(err))})}}";
+  const src="onmessage=e=>{const o=[];let er=null;const f=v=>typeof v==='string'?v:(()=>{try{return JSON.stringify(v)}catch(_){return String(v)}})();const c={log:(...a)=>o.push(a.map(f).join(' ')),info:(...a)=>o.push(a.map(f).join(' ')),warn:(...a)=>o.push(a.map(f).join(' ')),error:(...a)=>o.push('Erro: '+a.map(f).join(' '))};self.onunhandledrejection=ev=>{er=String(ev.reason&&ev.reason.message||ev.reason)};try{(new Function('console',e.data))(c);setTimeout(()=>postMessage(er?{o,err:er}:{o}),80)}catch(err){postMessage({o,err:(err&&err.name?err.name+': ':'')+(err&&err.message||String(err))})}}";
   let w,tm;
   const fim=(txt,err)=>{clearTimeout(tm);try{w&&w.terminate()}catch(e){}out.textContent=txt;if(err)out.classList.add("err")};
   try{if(labW)labW.terminate();w=labW=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})))}catch(e){return fim("O laboratório não funciona nesta visualização. Use o app instalado no computador ou no Android.",true)}
@@ -603,14 +672,16 @@ function runLab(c,i){
   w.onerror=e=>{e.preventDefault&&e.preventDefault();fim("O laboratório não funciona nesta visualização. Use o app instalado no computador ou no Android.",true)};
   w.onmessage=e=>{
     const r=e.data,txt=r.o.join("\n");
-    if(r.err){fim((txt?txt+"\n":"")+"Erro: "+r.err,true);play("bad");return}
+    const falhou=()=>{labT[i]=(labT[i]||0)+1;if(labT[i]>=3&&$("labSol"))$("labSol").hidden=false};
+    if(r.err){fim((txt?txt+"\n":"")+"Erro: "+r.err,true);play("bad");if(c.expect!=null)falhou();return}
     fim(txt||"(nada foi mostrado: use console.log)");
     if(c.expect==null)return;
     if(txt.trim()===c.expect.trim()){
       play("ok");
-      if(!S.lab[i]){S.lab[i]=1;gain(10);save();header();xpPop(10,$("labRun"));confetti(90);coach("Desafio resolvido! "+pick(FR.ok),"uau","Laboratório");const op=$("labSel").options[i];if(op)op.textContent="✓ "+c.t;const ld=document.querySelector("#lab .ldesc");if(ld&&!ld.querySelector(".done"))ld.insertAdjacentHTML("beforeend",' <span class="done">Resolvido</span>')}
+      if(!S.lab[i]&&!(S.labSol||{})[i]){S.lab[i]=1;gain(10);save();header();xpPop(10,$("labRun"));confetti(90);coach("Desafio resolvido! "+pick(FR.ok),"uau","Laboratório");const op=$("labSel").options[i];if(op)op.textContent="✓ "+c.t;const ld=document.querySelector("#lab .ldesc");if(ld&&!ld.querySelector(".done"))ld.insertAdjacentHTML("beforeend",' <span class="done">Resolvido</span>')}
+      else if(!S.lab[i]){S.lab[i]=1;save();coach("Resolvido com a solução. Tente o próximo sozinho!","feliz","Laboratório")}
       else coach("Resolvido de novo! "+pick(FR.ok),"feliz","Laboratório");
-    }else{play("bad");out.textContent+="\n\nQuase! O esperado era:\n"+c.expect;out.classList.add("err")}
+    }else{play("bad");falhou();out.textContent+="\n\nQuase! O esperado era:\n"+c.expect;out.classList.add("err")}
   };
   w.postMessage(code);
 }
@@ -776,10 +847,19 @@ function ev(k,n){
 }
 function renderDaily(){
   const m=missions(),chestOn=S.chest!==today();
+  const DC=window.APEXC||[],di=dailyIdx(),dch=DC[di];
+  const dd=dch?'<div class="dd"><div><b>Desafio de código do dia</b><span>'+esc(dch.q)+'</span></div>'+(S.dd===today()?'<span class="okm">Feito</span>':'<button class="ddb" id="ddB">Resolver +25 XP</button>')+'</div>':'';
   return '<section class="daily" aria-label="Missões do dia"><div class="dh"><h3>Missões do dia</h3>'+(chestOn?'<button class="chest" id="chestB">'+GIFT+'Baú diário</button>':'')+'</div>'+
   m.ids.map(id=>{const d=MP.find(x=>x.id===id);if(!d)return"";const v=Math.min(m.p[d.k]||0,d.n),done=v>=d.n;
-    return '<div class="ms"><span>'+esc(d.t)+'<small>'+v+'/'+d.n+'</small></span><div class="side">'+(m.c[id]?'<span class="okm">Feito</span>':done?'<button class="claim" data-claim="'+id+'">Pegar +'+REWARD+' XP</button>':'<span class="rw">+'+REWARD+' XP</span>')+'</div><span class="mb"><i style="width:'+(v/d.n*100)+'%"></i></span></div>'}).join("")+'</section>';
+    return '<div class="ms"><span>'+esc(d.t)+'<small>'+v+'/'+d.n+'</small></span><div class="side">'+(m.c[id]?'<span class="okm">Feito</span>':done?'<button class="claim" data-claim="'+id+'">Pegar +'+REWARD+' XP</button>':'<span class="rw">+'+REWARD+' XP</span>')+'</div><span class="mb"><i style="width:'+(v/d.n*100)+'%"></i></span></div>'}).join("")+dd+'</section>';
 }
+function dailyIdx(){
+  const DC=window.APEXC||[];if(!DC.length)return 0;
+  const feitas=trackDone("apex"),max=feitas>=12?3:feitas>=4?2:1;
+  const pool=DC.map((c,i)=>[c,i]).filter(([c])=>(c.lv||1)<=max);
+  return pool[hashStr("desafio"+today())%pool.length][1];
+}
+function startDC(i,daily){const c=(window.APEXC||[])[i];if(!c)return;setTC(S.track);start({id:daily?"daily":"dc:"+i,dc:i,daily:!!daily,t:(daily?"Desafio do dia · ":"Desafio · ")+c.q,s:[c]},{xp:15})}
 function claim(id,btn){
   const m=missions();if(m.c[id])return;m.c[id]=1;
   xpPop(REWARD,btn);gain(REWARD,true);header();confetti(90);
@@ -804,10 +884,18 @@ function srsMark(st,ok){if(!st||!st._id)return;S.srs=S.srs||{};const e=S.srs[st.
 function dueList(){const t=today(),r=[];for(const id in (S.srs||{})){const e=S.srs[id];if(e[1]<=t&&STEP[id])r.push([e[0],e[1],STEP[id]])}r.sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:1));return r.map(x=>x[2])}
 function tabCount(){const n=dueList().length,b=document.querySelector('.tabs button[data-v="Praticar"]');if(!b)return;let c=b.querySelector(".cnt");if(!n){if(c)c.remove();return}if(!c){c=document.createElement("span");c.className="cnt";b.appendChild(c)}c.textContent=n>99?"99+":n;c.setAttribute("aria-label",n+" questões para revisar")}
 
+/* ---------- corretor de código ---------- */
+const semAc=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const normW=t=>semAc(t).replace(/\s+/g,"").toLowerCase();
+const normC=t=>normW(String(t).replace(/\/\*[\s\S]*?\*\//g,"").replace(/(^|[^:'"])\/\/[^\n]*/g,"$1"));
+const rxS=r=>new RegExp(semAc(r.source),r.flags.replace("g",""));
+function corrige(c,codigo){const n=normC(codigo);return c.ck.filter(([r,m,neg])=>neg?rxS(r).test(n):!rxS(r).test(n)).map(x=>x[1])}
+
 /* ---------- motor de lição ---------- */
 let L=null,clockT=null;
 function start(lesson,opt){
   if(!lesson.s.length)return toast("Nada para praticar ainda.");
+  {const f=flat.find(x=>x.id===lesson.id);if(f)setTC(f.tk)}
   L={lesson,q:lesson.s.slice(),total:lesson.s.length,done:0,xpEach:opt.xp,exam:!!opt.exam,xp:0,first:0,combo:0,maxCombo:0,ex:lesson.s.filter(s=>s.y!=="learn").length,missed:new Set(),log:[],t0:Date.now()};
   play("go");
   $("lxp").innerHTML=L.exam?"":BOLT+"0";
@@ -847,8 +935,8 @@ function step(){
     if(S.auto)speak(txt+(s.b?" "+plain(s.b):""));
     return;
   }
-  const lbl={mc:"Escolha",fill:"Complete",order:"Organize",bug:"Encontre o erro",type:"Digite"}[s.y];
-  const canHint=!L.exam&&((s.y==="mc"&&s.o.length>2)||(s.y==="fill"&&s.o.length>2)||(s.y==="bug"&&s.l.length>2));
+  const lbl=(s.fx?"Fixação · ":"")+({mc:"Escolha",fill:"Complete",order:"Organize",bug:"Encontre o erro",type:"Digite",write:"Escreva o código",code:"Desafio de código"}[s.y]);
+  const canHint=!L.exam&&((s.y==="mc"&&s.o.length>2)||(s.y==="fill"&&s.o.length>2)||(s.y==="bug"&&s.l.length>2)||s.y==="write"||s.y==="code");
   let h='<div class="lhd"><span class="tag">'+(L.exam?"Questão "+(L.done+1)+" de "+L.total:lbl)+'</span>'+(canHint?'<button class="hint" id="hintB">'+IC.bulb+'Dica</button>':"")+'</div><h2>'+esc(s.q)+'</h2>';
   const go=L.exam?"Confirmar":"Verificar";
   if(s.y==="mc"){
@@ -876,6 +964,23 @@ function step(){
     B.querySelectorAll(".bl").forEach(b=>b.onclick=()=>{if(L.checked)return;play("sel");B.querySelectorAll(".bl").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");L.ans=+b.dataset.i;setFoot("","",go)});
     setFoot("","",go,true);
     if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");shuf([...B.querySelectorAll(".bl")].filter(b=>+b.dataset.i!==s.a&&+b.dataset.i!==L.ans)).slice(0,s.l.length>3?2:1).forEach(b=>b.classList.add("off"));$("hintB").disabled=true};
+  }else if(s.y==="write"){
+    B.innerHTML=h+(s.c?'<pre class="c">'+hl(s.c)+'</pre>':'')+'<label class="sr" for="tin" style="font-size:14px;color:var(--mut)">Sua resposta</label><input class="tin" id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escreva a linha aqui">';
+    const ti=$("tin");L.ans="";
+    ti.oninput=()=>{if(L.checked)return;L.ans=ti.value;setFoot("","",go,!ti.value.trim())};
+    ti.onkeydown=e=>{if(e.key==="Enter"&&!$("lsBtn").disabled){e.preventDefault();$("lsBtn").click()}};
+    setFoot("","",go,true);setTimeout(()=>{try{ti.focus({preventScroll:true})}catch(e){}},80);
+    if(canHint)$("hintB").onclick=()=>{if(L.hinted)return;L.hinted=true;play("tap");const w=s.sol.split(/(?=[\s(.])/);toast("Começa assim: "+w.slice(0,Math.max(1,Math.ceil(w.length/3))).join("")+"…");$("hintB").disabled=true};
+  }else if(s.y==="code"){
+    L.ct=0;L.ans=s.start;L.usouSol=false;
+    B.innerHTML=h+'<div class="cdesc">'+s.d+'</div><textarea class="cod" id="cod" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Seu código">'+esc(s.start)+'</textarea><div class="crow"><button id="cReset">Recomeçar</button><button id="cSol" hidden>Ver solução</button></div>';
+    const ta=$("cod");
+    ta.oninput=()=>{L.ans=ta.value};
+    ta.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const a=ta.selectionStart;ta.value=ta.value.slice(0,a)+"    "+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=a+4;L.ans=ta.value}};
+    $("cReset").onclick=()=>{if(ta.readOnly)return;ta.value=s.start;L.ans=s.start;play("tap")};
+    $("cSol").onclick=()=>{L.usouSol=true;ta.readOnly=false;ta.value=s.sol;L.ans=s.sol;L.checked=false;L.lastOk=false;setFoot("","","Verificar");play("tap");toast("Leia a solução com calma e toque em Verificar.")};
+    setFoot("","",go);
+    if(canHint)$("hintB").onclick=()=>{play("tap");const f=corrige(s,ta.value);toast(f.length?"Dica: "+f[0]:"Parece tudo certo! Toque em Verificar.")};
   }else if(s.y==="type"){
     const parts=s.c.split("___");
     B.innerHTML=h+'<pre class="c">'+hl(parts[0])+'<span class="blank f">?</span>'+hl(parts.slice(1).join("___"))+'</pre><label class="sr" for="tin" style="font-size:14px;color:var(--mut)">Sua resposta</label><input class="tin" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui">';
@@ -900,12 +1005,34 @@ function grade(s){
   if(s.y==="mc")return{ok:L.ans===s.a,right:s.o[s.a],given:s.o[L.ans]};
   if(s.y==="fill")return{ok:L.ans.every((v,i)=>s.o[v]===s.a[i]),right:s.a.join(", "),given:L.ans.map(v=>s.o[v]).join(", ")};
   if(s.y==="bug")return{ok:L.ans===s.a,right:"Linha "+(s.a+1)+": "+s.l[s.a].trim(),given:L.ans==null?"":"Linha "+(L.ans+1)+": "+s.l[L.ans].trim()};
+  if(s.y==="write"){const v=normW(L.ans||""),cands=[v,v.replace(/^\[/,"").replace(/\];?$/,"").replace(/;$/,"")];return{ok:s.rx.some(r=>cands.some(c=>rxS(r).test(c))),right:s.sol,given:String(L.ans||"").trim()}}
+  if(s.y==="code"){const f=corrige(s,L.ans||"");return{ok:!f.length,fails:f,right:s.sol,given:""}}
   if(s.y==="type"){const n=v=>String(v).replace(/\s+/g,"").toLowerCase();return{ok:s.a.some(a=>n(a)===n(L.ans)),right:s.a[0],given:String(L.ans||"").trim()}}
   return{ok:L.ans.every((v,i)=>s.l[v]===s.l[i]),right:s.l.join("\n"),given:""};
 }
 function check(){
   const s=L.q[0],g=grade(s);
   L.checked=true;
+  if(s.y==="code"){
+    L.ct++;const ta=$("cod");ta.readOnly=true;
+    if(g.ok){
+      const got=L.usouSol?0:(L.ct===1?s===L.lesson.s[0]&&L.lesson.dc!=null?15:15:8);
+      if(L.ct===1&&!L.usouSol){L.first++;L.combo++;ev("first")}
+      L.xp+=got;L.codeOk=(L.codeOk||0)+1;L.lastOk=true;save();play("ok");
+      const msg=L.usouSol?"Agora você viu como se faz!":comNome(pick(["Código aprovado!","Funcionou!","Mandou muito bem!","Perfeito!"]));
+      setFoot("ok",'<div class="fh"><div><b>'+esc(msg)+'</b></div>'+sayBtn(s.w,"sm")+'</div><p>'+esc(s.w)+'</p>',"Continuar");
+      if(got){xpPop(got,$("lsBtn"));const lx=$("lxp");lx.innerHTML=BOLT+L.xp;bump(lx)}
+      if(!L.usouSol&&L.ct===1)confetti(70);
+    }else{
+      L.lastOk=false;L.combo=0;play("bad");buzz();
+      let fb='<div class="fh"><div><b>Quase lá! Falta ajustar:</b></div></div><ul class="fails">'+g.fails.slice(0,3).map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul>';
+      if(L.ct>=3){fb+='<p>Travou? Toque em <b>Ver solução</b>, acima do código.</p>';const sb=$("cSol");if(sb)sb.hidden=false}
+      else fb+='<p>Tentativa '+L.ct+' de 3 antes de liberar a solução.</p>';
+      setFoot("bad",fb,"Tentar de novo");
+      ta.classList.remove("shake");void ta.offsetWidth;ta.classList.add("shake");
+    }
+    return;
+  }
   if(L.exam){
     L.log.push({s,ok:g.ok,right:g.right,given:g.given});srsMark(s,g.ok);
     if(g.ok)L.xp+=L.xpEach;
@@ -913,7 +1040,7 @@ function check(){
   }
   if(s.y==="mc")$("lsBody").querySelectorAll(".opt").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
   if(s.y==="bug")$("lsBody").querySelectorAll(".bl").forEach(b=>{const i=+b.dataset.i;if(i===s.a)b.classList.add("right");else if(i===L.ans)b.classList.add("wrong")});
-  if(s.y==="type"){const ti=$("tin");ti.readOnly=true;ti.classList.add(g.ok?"right":"wrong")}
+  if(s.y==="type"||s.y==="write"){const ti=$("tin");ti.readOnly=true;ti.classList.add(g.ok?"right":"wrong")}
   const firstTime=!L.missed.has(s);
   if(firstTime)srsMark(s,g.ok);
   if(firstTime){S.tries++;if(g.ok){S.right++;L.first++}}
@@ -925,7 +1052,7 @@ function check(){
   g.ok?play("ok"):(play("bad"),buzz());
   let msg=g.ok?pick(FR.ok):pick(FR.bad);if(Math.random()<.35)msg=comNome(msg);
   let fb='<div class="fh"><div><b>'+msg+'</b>'+comboTxt+'</div>'+sayBtn((g.ok?"":"Resposta certa: "+g.right.replace(/\n/g," ")+". ")+s.w,"sm")+'</div><p>'+esc(s.w)+'</p>';
-  if(!g.ok&&s.y!=="order"&&s.y!=="bug")fb+='<p>Resposta certa: <code>'+esc(g.right)+'</code></p>';
+  if(!g.ok&&s.y!=="order"&&s.y!=="bug")fb+='<p>'+(s.y==="write"?"Uma resposta certa":"Resposta certa")+': <code>'+esc(g.right)+'</code></p>';
   if(!g.ok)fb+='<p>'+pick(FR.badSub)+'</p>';
   setFoot(g.ok?"ok":"bad",fb,"Continuar");
   if(got){xpPop(got,$("lsBtn"));const lx=$("lxp");lx.innerHTML=BOLT+L.xp;bump(lx);if(L.combo>=3)setTimeout(()=>play("combo"),180)}
@@ -939,14 +1066,18 @@ $("lsBtn").onclick=()=>{
   const s=L.q[0];
   if(s.y==="learn"){play("tap");L.q.shift();L.done++;return step()}
   if(!L.checked)return check();
+  if(s.y==="code"&&!L.lastOk){L.checked=false;const ta=$("cod");ta.readOnly=false;ta.focus();setFoot("","","Verificar");play("tap");return}
   L.q.shift();
   if(L.lastOk)L.done++;else L.q.push(s);
   step();
 };
 function finish(){
   hush();clearInterval(clockT);L.fin=true;SAY=[];clearTimeout(coachT);$("coach").classList.remove("on");
-  const isLesson=L.lesson.id!=="pratica"&&L.lesson.id!=="exam";
-  const bonus=isLesson?10:0,total=L.xp+bonus;
+  const isLesson=flat.some(x=>x.id===L.lesson.id);
+  let bonus=isLesson?10:0;
+  if(L.lesson.dc!=null&&L.codeOk&&!L.usouSol){S.dc=S.dc||{};if(!S.dc[L.lesson.dc]){S.dc[L.lesson.dc]=1;bonus+=20}}
+  if(L.lesson.daily&&L.codeOk&&!L.usouSol&&S.dd!==today()){S.dd=today();bonus+=25}
+  const total=L.xp+bonus;
   const wasDoneBefore=!!S.done[L.lesson.id];
   const lvAntes=lvl(S.xp),diaAntes=dayXp();
   gain(total);
@@ -968,7 +1099,7 @@ function finish(){
     body+='<p style="color:var(--mut);font-size:14px">Simulado de treino feito com as questões do app. As provas oficiais têm outro formato e outras questões.</p>';
   }else{
     acc=L.ex?Math.round(L.first/L.ex*100):100;
-    title=comNome(isLesson?"Lição concluída!":"Revisão concluída!");
+    title=comNome(isLesson?"Lição concluída!":L.lesson.dc!=null?(L.codeOk&&!L.usouSol?"Desafio vencido!":"Desafio concluído!"):L.lesson.id==="treino"?"Treino concluído!":"Revisão concluída!");
     body='<p class="txt" style="color:var(--mut)">'+esc(L.lesson.t)+(wasDoneBefore?" (revisada)":"")+'</p><div class="stats">'+
     [["+0 XP","Ganhos agora","finXp"],[acc+"%","Acertos de primeira"],[curStreak()+(curStreak()===1?" dia":" dias"),"Sequência"],[Math.min(dayXp(),S.goal)+"/"+S.goal,"Meta de hoje"]].map(s=>'<div class="stat"><b'+(s[2]?' id="'+s[2]+'"':'')+'>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+'</div>'+
     (L.maxCombo>=3?'<p class="txt" style="margin:0 0 12px"><span class="combo" style="margin:0">Maior combo: x'+L.maxCombo+'</span></p>':'');
@@ -979,7 +1110,7 @@ function finish(){
   const tip='<div class="tip">'+nuvi("feliz")+'<div><b>Dica da Nuvi</b>'+esc(pick(FR.tips))+'</div></div>';
   $("lsBody").innerHTML='<div class="fin">'+nuvi(acc>=80?"uau":"feliz")+'<h2>'+title+'</h2>'+body+tip+'</div>';
   const fx=$("finXp");if(fx){fx.textContent="+0 XP";const t0=performance.now();const f=t=>{const p=RM?1:Math.min(1,(t-t0)/1100);fx.textContent="+"+Math.round(total*(1-Math.pow(1-p,3)))+" XP";if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-  const nb2=$("nextL");if(nb2)nb2.onclick=()=>{const f=flat.find(x=>x.id===nb2.dataset.id);if(!f)return;all();start({id:f.id,t:TRACKS[f.tk].t+" · "+f.l.t,s:f.l.s},{xp:10})};
+  const nb2=$("nextL");if(nb2)nb2.onclick=()=>{const f=flat.find(x=>x.id===nb2.dataset.id);if(!f)return;all();setTC(f.tk);start({id:f.id,t:TRACKS[f.tk].t+" · "+f.l.t,s:f.l.s},{xp:10})};
   setFoot("","",isLesson?"Voltar à trilha":"Concluir");
   play("win");confetti(L.exam&&acc<65?60:160);if(total)setTimeout(()=>xpPop(total,$("finXp")||$("lsBtn")),350);
   const subiu=lvl(S.xp)>lvAntes;
